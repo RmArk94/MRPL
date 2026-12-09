@@ -1,0 +1,65 @@
+name: Crea APK MRPL
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build-android-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Scarica i file della repository
+        uses: actions/checkout@v4
+
+      - name: Configura Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Configura Java 17 (richiesto da Android)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Prepara cartella web e icona
+        run: |
+          mkdir -p www assets
+          cp index.html mrpl.jpg www/
+          if [ -f manifest.json ]; then cp manifest.json www/; fi
+          if ! command -v convert &> /dev/null; then
+            sudo apt-get update && sudo apt-get install -y imagemagick
+          fi
+          convert mrpl.jpg -resize 1024x1024^ -gravity center -extent 1024x1024 assets/icon.png
+
+      - name: Inizializza progetto Capacitor Android
+        run: |
+          npm init -y
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/assets
+          cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "com.mrpl.powerlifting",
+            "appName": "MRPL",
+            "webDir": "www"
+          }
+          EOF
+          npx cap add android
+
+      - name: Applica l'icona mrpl.jpg all'app Android
+        run: |
+          npx @capacitor/assets generate --android
+          npx cap sync android
+
+      - name: Compila il file APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Salva l'APK pronto per il download
+        uses: actions/upload-artifact@v4
+        with:
+          name: MRPL-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
