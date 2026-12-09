@@ -1,0 +1,1772 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>MRPL — Powerlifting</title>
+  <link rel="icon" type="image/jpeg" href="mrpl.jpg" />
+  <link rel="apple-touch-icon" href="mrpl.jpg" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#111111" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="MRPL" />
+  <style>
+    :root {
+      --bg: #0e1013;
+      --surface: #171a20;
+      --surface-2: #20252e;
+      --border: #2c3340;
+      --text: #f3f4f6;
+      --muted: #9aa3b2;
+      --accent: #e5a93c;
+      --accent-dark: #b98220;
+      --green: #22c55e;
+      --red: #ef4444;
+      --blue: #3b82f6;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      padding-bottom: calc(84px + env(safe-area-inset-bottom));
+      min-height: 100vh;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(14, 16, 19, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: #ece8dc;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: 1px;
+      font-weight: 800;
+    }
+
+    .brand span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    .timer-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .timer-pill.running {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(229, 169, 60, 0.12);
+    }
+
+    .timer-pill.done {
+      border-color: var(--green);
+      background: rgba(34, 197, 94, 0.2);
+      color: var(--green);
+      animation: pulse 0.7s infinite alternate;
+    }
+
+    @keyframes pulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.05); }
+    }
+
+    .timer-drawer {
+      display: none;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px;
+      position: sticky;
+      top: 60px;
+      z-index: 45;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    }
+
+    .timer-drawer.open { display: block; }
+
+    .timer-display {
+      text-align: center;
+      font-size: 42px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 2px;
+      margin: 4px 0 10px;
+      color: var(--accent);
+    }
+
+    .timer-presets, .timer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-sm { padding: 7px 11px; font-size: 13px; border-radius: 8px; }
+    .btn-primary { background: var(--accent); color: #111; border-color: var(--accent); font-weight: 800; }
+    .btn-green { background: var(--green); color: #082010; border-color: var(--green); font-weight: 800; }
+    .btn-danger { background: rgba(239, 68, 68, 0.14); color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
+    .btn-full { width: 100%; padding: 14px; font-size: 15px; }
+
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .day-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .day-tab {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .day-tab strong { display: block; font-size: 15px; }
+    .day-tab small { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .day-tab.active {
+      border-color: var(--accent);
+      background: rgba(229, 169, 60, 0.14);
+    }
+    .day-tab.active strong { color: var(--accent); }
+
+    .week-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      gap: 8px;
+    }
+
+    .week-info { text-align: center; flex: 1; }
+    .week-info strong { display: block; font-size: 15px; }
+    .week-info small { color: var(--muted); font-size: 12px; }
+
+    .ex-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .ex-card.main-lift {
+      border-left: 4px solid var(--accent);
+    }
+
+    .ex-header {
+      margin-bottom: 10px;
+    }
+
+    .ex-name {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0 0 4px;
+    }
+
+    .ex-prescription {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.4;
+      word-break: break-word;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 7px;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .badge-tech {
+      background: rgba(59, 130, 246, 0.15);
+      border-color: rgba(59, 130, 246, 0.4);
+      color: #93c5fd;
+    }
+
+    .badge-lift {
+      background: rgba(229, 169, 60, 0.15);
+      border-color: rgba(229, 169, 60, 0.45);
+      color: var(--accent);
+    }
+
+    .sets-table {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .set-row {
+      display: grid;
+      grid-template-columns: 34px 1fr 1fr 44px;
+      gap: 8px;
+      align-items: center;
+      background: var(--surface-2);
+      padding: 8px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .set-row.completed {
+      background: rgba(34, 197, 94, 0.13);
+      border-color: rgba(34, 197, 94, 0.4);
+    }
+
+    .set-num {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .set-input-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .set-input-wrap label {
+      font-size: 10px;
+      color: var(--muted);
+      margin-bottom: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .set-input {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 8px 6px;
+      font-size: 15px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .set-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .check-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .set-row.completed .check-btn {
+      background: var(--green);
+      border-color: var(--green);
+      color: #06210f;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--muted);
+    }
+
+    input[type="text"], input[type="number"], textarea, select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 15px;
+      font-family: inherit;
+    }
+
+    textarea {
+      min-height: 170px;
+      resize: vertical;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .stat-box small { display: block; color: var(--muted); font-size: 11px; }
+    .stat-box strong { display: block; font-size: 20px; color: var(--accent); margin-top: 4px; }
+
+    .program-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+
+    .program-item.active {
+      border-color: var(--accent);
+      background: rgba(229, 169, 60, 0.1);
+    }
+
+    .history-item {
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .history-item summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .history-detail {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      background: rgba(14, 16, 19, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      padding: 10px 4px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-btn span.ico { font-size: 19px; line-height: 1; }
+    .nav-btn.active { color: var(--accent); }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(86px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(20px);
+      background: #1f2937;
+      color: #fff;
+      border: 1px solid var(--accent);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s;
+      z-index: 100;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .help-text {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .legend-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <img src="mrpl.jpg" alt="MRPL" onerror="this.style.display='none'" />
+      <div>
+        <h1>MRPL</h1>
+        <span id="headerSubtitle">Powerlifting Tracker</span>
+      </div>
+    </div>
+    <button class="timer-pill" id="timerPill" onclick="toggleTimerDrawer()">
+      ⏱ <span id="timerPillText">Riposo</span>
+    </button>
+  </header>
+
+  <div class="timer-drawer" id="timerDrawer">
+    <div class="timer-display" id="timerDisplay">03:00</div>
+    <div class="timer-presets">
+      <button class="btn btn-sm" onclick="startTimer(60)">1:00</button>
+      <button class="btn btn-sm" onclick="startTimer(90)">1:30</button>
+      <button class="btn btn-sm" onclick="startTimer(120)">2:00</button>
+      <button class="btn btn-sm" onclick="startTimer(180)">3:00</button>
+      <button class="btn btn-sm" onclick="startTimer(240)">4:00</button>
+      <button class="btn btn-sm" onclick="startTimer(300)">5:00</button>
+    </div>
+    <div class="timer-controls">
+      <button class="btn btn-sm" onclick="adjustTimer(-15)">-15s</button>
+      <button class="btn btn-sm btn-primary" id="timerPauseBtn" onclick="togglePauseTimer()">Avvia</button>
+      <button class="btn btn-sm" onclick="adjustTimer(15)">+15s</button>
+      <button class="btn btn-sm btn-danger" onclick="stopTimer()">Reset</button>
+    </div>
+    <div class="switch-row">
+      <span>Avvio automatico quando spunti una serie</span>
+      <input type="checkbox" id="autoStartTimerToggle" style="width:20px;height:20px;" onchange="saveTimerPrefs()" />
+    </div>
+    <div class="switch-row">
+      <span>Durata predefinita (secondi)</span>
+      <input type="number" id="defaultRestInput" inputmode="numeric" style="width:86px;padding:6px;text-align:center;" onchange="saveTimerPrefs()" />
+    </div>
+  </div>
+
+  <main>
+    <!-- VISTA 1: ALLENAMENTO -->
+    <section id="view-workout" class="view active">
+      <div class="day-tabs" id="dayTabs"></div>
+
+      <div class="week-bar">
+        <button class="btn btn-sm" onclick="changeDayWeek(-1)">◀</button>
+        <div class="week-info">
+          <strong id="weekTitle">Settimana 1</strong>
+          <small id="programLabel">Scheda attiva</small>
+        </div>
+        <button class="btn btn-sm" onclick="changeDayWeek(1)">▶</button>
+      </div>
+
+      <div class="legend-box">
+        <span class="badge badge-tech">DS = Discesa e Salita</span>
+        <span class="badge badge-tech">FINC = Fermo a incastro</span>
+      </div>
+
+      <div id="exercisesContainer"></div>
+
+      <button class="btn btn-green btn-full" id="finishDayBtn" onclick="finishWorkoutDay()">
+        ✓ Completa Giorno e passa alla Settimana successiva
+      </button>
+    </section>
+
+    <!-- VISTA 2: SCHEDE / IMPORT -->
+    <section id="view-programs" class="view">
+      <div class="card">
+        <div class="card-title">Schede salvate</div>
+        <div id="programsList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Carica una nuova scheda</div>
+        <p class="help-text">
+          Carica direttamente uno dei tuoi PDF (formato Marco Ragusi con <strong>G1–G4</strong> e <strong>Progressioni</strong>) oppure incolla il testo qui sotto. L'app riconosce automaticamente esercizi, percentuali, sigle <strong>DS</strong> / <strong>FINC</strong> e settimane.
+        </p>
+
+        <div class="field">
+          <label for="programNameInput">Nome scheda</label>
+          <input type="text" id="programNameInput" placeholder="Es. Scheda 3 — Blocco Intensificazione" />
+        </div>
+
+        <div class="field">
+          <label for="pdfFileInput">Carica file PDF (opzionale)</label>
+          <input type="file" id="pdfFileInput" accept=".pdf,application/pdf" onchange="handlePdfUpload(event)" />
+          <div id="pdfStatus" class="help-text" style="margin-top:6px;"></div>
+        </div>
+
+        <div class="field">
+          <label for="programTextInput">Testo della scheda (puoi anche modificarlo prima di importare)</label>
+          <textarea id="programTextInput" placeholder="G1&#10;Squat 2x8x55%, 3x6x60%&#10;Panca D3&quot;F1&quot;S3 5x3x60%&#10;...&#10;Progressioni:&#10;Squat:&#10;G1&#10;5x6x65%"></textarea>
+        </div>
+
+        <button class="btn btn-primary btn-full" onclick="importProgramFromText()">
+          Importa e attiva scheda
+        </button>
+      </div>
+    </section>
+
+    <!-- VISTA 3: MASSIMALI -->
+    <section id="view-maxes" class="view">
+      <div class="card">
+        <div class="card-title">I tuoi Massimali (1RM)</div>
+        <p class="help-text">
+          Ogni carico espresso in <strong>%</strong> nelle schede viene calcolato e aggiornato istantaneamente su questi massimali. I dati restano salvati solo sul tuo telefono.
+        </p>
+
+        <div class="grid-3" style="margin-bottom:14px;">
+          <div class="stat-box">
+            <small>SQUAT</small>
+            <strong id="statSquat">0 kg</strong>
+          </div>
+          <div class="stat-box">
+            <small>PANCA</small>
+            <strong id="statPanca">0 kg</strong>
+          </div>
+          <div class="stat-box">
+            <small>STACCO</small>
+            <strong id="statStacco">0 kg</strong>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="maxSquat">Squat 1RM (kg)</label>
+          <input type="number" id="maxSquat" step="0.5" inputmode="decimal" />
+        </div>
+        <div class="field">
+          <label for="maxPanca">Panca 1RM (kg)</label>
+          <input type="number" id="maxPanca" step="0.5" inputmode="decimal" />
+        </div>
+        <div class="field">
+          <label for="maxStacco">Stacco 1RM (kg)</label>
+          <input type="number" id="maxStacco" step="0.5" inputmode="decimal" />
+        </div>
+        <div class="field">
+          <label for="roundStepSelect">Arrotondamento dischi</label>
+          <select id="roundStepSelect">
+            <option value="2.5">2.5 kg (standard palestra)</option>
+            <option value="1.25">1.25 kg (microcarichi)</option>
+            <option value="1">1 kg</option>
+            <option value="0.5">0.5 kg</option>
+          </select>
+        </div>
+
+        <button class="btn btn-primary btn-full" onclick="saveMaxes()">
+          Salva Massimali e aggiorna pesi
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Backup dati</div>
+        <p class="help-text">Esporta un file di backup se cambi telefono o vuoi salvare il tuo storico.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-sm" onclick="exportBackup()">Esporta JSON</button>
+          <label class="btn btn-sm" style="margin:0;">
+            Importa JSON
+            <input type="file" accept=".json,application/json" style="display:none;" onchange="importBackup(event)" />
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 4: STORICO -->
+    <section id="view-history" class="view">
+      <div class="card">
+        <div class="card-title">
+          <span>Allenamenti completati</span>
+          <button class="btn btn-sm btn-danger" onclick="clearHistory()">Svuota</button>
+        </div>
+        <div id="historyList"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-view="workout" onclick="switchView('workout')">
+      <span class="ico">🏋️</span>Allenamento
+    </button>
+    <button class="nav-btn" data-view="programs" onclick="switchView('programs')">
+      <span class="ico">📋</span>Schede
+    </button>
+    <button class="nav-btn" data-view="maxes" onclick="switchView('maxes')">
+      <span class="ico">⚡</span>Massimali
+    </button>
+    <button class="nav-btn" data-view="history" onclick="switchView('history')">
+      <span class="ico">📈</span>Storico
+    </button>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "mrpl_app_state_v1";
+
+    const STARTER_PROGRAM_TEXT = `Programmazione Marco Ragusi — Scheda 2
+Durata 4 settimane
+G1
+Squat 2x8x55%, 3x6x60%
+Panca D3"F1"S3 5x3x60%
+Lat machine avanti 12-10-10-8 (a salire leggermente)
+Alzate laterali (seduto) 15-12-10-10
+Bicipiti curl ez (scott) 2x12, 2x8 (pesanti ultime)
+G2
+Panca Fermo petto 1sec 6x6x65%
+Stacco (no fasce) 2x6x60%, 3x4x65%
+Low row 10-10-8-8 (a salire)
+Spinte manubri (seduto) 12-10-8 (a salire)
+Tricipiti 15-12-15-12 bil ez panca piana
+G3
+Squat DS8" 4@6 (max 70%), poi normale 3x3x65%, +1x75%
+Panca F2 petto 2x4x60%, 2x3x65%, 2x2x70%
+Manubri panca inclinata 45° 10-8-8-6 (a salire medio)
+Rear delt macchinario 3x15
+Bicipiti manubri alternati hammer 3x10 (pesante)
+G4
+Panca 5@6 (max 75%), 2x5x65%, 2x75%
+Stacco salita finc1"+salita5" (No fasce) 3x2x65%, 2x2x70%, normale 2x75%
+Rematore manubrio singolo 10-8-6 (medio pesante)
+Face pull corda cavo 3x12
+Progressioni:
+Squat:
+G1
+2x8x55%, 3x6x60%
+5x6x65%
+2x8x65%, 3x6x70%
+5x6x70%
+G3
+DS8" 3@7 (max 75%), poi normale 3x3x70%, +1x80%
+DS8" 3@8 (max 80%), poi normale 3x2x75%, +1x85%
+DS8" 2@8 (max 85%), poi normale 2x2x80%, +1x90%
+Panca:
+G1
+D4"F2" 5x2x70kg
+D4"F2" 5x1x75kg
+D4"F2" 5x3x70kg
+G2
+6x5x70%
+5x6x70%
+6x5x75%
+G3
+F2 petto 2x4x65%, 2x3x70%, 2x2x75%
+F2 petto 2x4x70%, 2x3x75%, 2x2x80%
+F2 petto 2x4x75%, 2x3x80%, 2x2x85%
+G4
+5 (max 78%), 2x5x65%, 3x75%
+4@6 (max 80%), 2x5x70%, 2x80%
+4@7 (max 83%), 2x5x70%, 3x80%
+Stacco:
+G2
+2x6x60%, 3x4x65%
+2x6x65%, 3x4x70%
+5x5x70%
+2x5x75%, 3x3x80%
+G4
+Finc1"+Salita 5"
+3x2x70%, 3x2x75%
+3x2x70%, 2x2x75%, normale 2x80%
+2x2x75%, 2x2x80%, normale 2x85%`;
+
+    let state = null;
+    let audioCtx = null;
+
+    // Timer state
+    let timerInterval = null;
+    let timerEndTime = null;
+    let timerRemainingSec = 180;
+    let timerRunning = false;
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function detectLift(text) {
+      const low = text.toLowerCase();
+      if (/^squat\b/.test(low) && !/split\s*squat/.test(low)) return "squat";
+      if (/^panca\b/.test(low) && !/manubri/.test(low) && !/inclinata/.test(low)) return "panca";
+      if (/^stacco\b/.test(low)) return "stacco";
+      return null;
+    }
+
+    function cleanRawText(raw) {
+      return raw
+        .replace(/\r/g, "\n")
+        .replace(/×/g, "x")
+        .replace(/[“”]/g, '"')
+        .replace(/[‘’]/g, "'")
+        .replace(/''/g, '"')
+        .replace(/©/g, "@")
+        .replace(/\u00A0/g, " ");
+    }
+
+    function parseProgramText(name, rawText) {
+      const cleaned = cleanRawText(rawText);
+      const lines = cleaned.split("\n").map(l => l.trim()).filter(Boolean);
+
+      const progIdx = lines.findIndex(l => /^progressioni\s*:?$/i.test(l));
+      const baseLines = progIdx === -1 ? lines : lines.slice(0, progIdx);
+      const progLines = progIdx === -1 ? [] : lines.slice(progIdx + 1);
+
+      const days = { G1: [], G2: [], G3: [], G4: [] };
+      let currentDay = null;
+
+      const contPattern = /^(\(|normale|poi\b|board\b|solo\b|scalo\b|\+|-|\d|d\d|ds\d|f\d|finc|salita|pesant|legger|medio|ultime|cedimento|a\s+salire|bil\b)/i;
+
+      for (const line of baseLines) {
+        if (/^(programmazione|durata)/i.test(line)) continue;
+        const dayMatch = line.match(/^G\s*([1-4])\b\s*:?$/i);
+        if (dayMatch) {
+          currentDay = "G" + dayMatch[1];
+          continue;
+        }
+        if (!currentDay) continue;
+
+        const targetArr = days[currentDay];
+        const prev = targetArr[targetArr.length - 1];
+        const startsLower = /^[a-z]/.test(line);
+        const isContinuation = prev && (
+          startsLower ||
+          contPattern.test(line) ||
+          /[,(]$/.test(prev.raw) ||
+          (prev.raw.split("(").length > prev.raw.split(")").length)
+        );
+
+        if (isContinuation) {
+          prev.raw = (prev.raw + " " + line).replace(/\s+/g, " ").trim();
+          const m = splitExerciseNameAndPrescription(prev.raw);
+          prev.name = m.name;
+          prev.prescription = m.prescription;
+          prev.lift = detectLift(prev.raw);
+        } else {
+          const m = splitExerciseNameAndPrescription(line);
+          targetArr.push({
+            id: "ex_" + currentDay + "_" + targetArr.length + "_" + Math.random().toString(36).slice(2, 6),
+            raw: line,
+            name: m.name,
+            prescription: m.prescription,
+            lift: detectLift(line),
+            weeks: [m.prescription]
+          });
+        }
+      }
+
+      // Parse Progressioni
+      const progressions = {
+        squat: { G1: [], G2: [], G3: [], G4: [] },
+        panca: { G1: [], G2: [], G3: [], G4: [] },
+        stacco: { G1: [], G2: [], G3: [], G4: [] }
+      };
+
+      let curLift = null;
+      let curDay = null;
+      let variantPrefix = "";
+
+      for (const line of progLines) {
+        const liftMatch = line.match(/^(squat|panca|stacco)\s*:?$/i);
+        if (liftMatch) {
+          curLift = liftMatch[1].toLowerCase();
+          curDay = null;
+          variantPrefix = "";
+          continue;
+        }
+        const dayMatch = line.match(/^G\s*([1-4])\s*:?$/i);
+        if (dayMatch && curLift) {
+          curDay = "G" + dayMatch[1];
+          variantPrefix = "";
+          continue;
+        }
+        if (!curLift || !curDay) continue;
+
+        // Check if it is a variant header without numbers/sets (e.g. "Finc 1 sec", "Salita controllata")
+        const hasWorkload = /(\d+\s*x\s*\d+|\d+\s*@\s*\d+|\d+\s*%|\d+\s*-\s*\d+)/i.test(line);
+        if (!hasWorkload) {
+          variantPrefix = line;
+          continue;
+        }
+
+        const list = progressions[curLift][curDay];
+        const prev = list[list.length - 1];
+        const isWrap = prev && (
+          /^(\+|-|poi\b|solo\b|normale\b|\)|2x\d|3x\d|1x\d)/i.test(line) &&
+          (/(,|board\s*\d*\s*cm|F1|F2|F3|\($)/i.test(prev) || /^\+/.test(line) || /^poi\b/i.test(line))
+        );
+
+        if (isWrap) {
+          list[list.length - 1] = (prev + " " + line).replace(/\s+/g, " ").trim();
+        } else {
+          const fullLine = variantPrefix && !line.toLowerCase().includes(variantPrefix.toLowerCase().slice(0, 5))
+            ? variantPrefix + " " + line
+            : line;
+          list.push(fullLine);
+        }
+      }
+
+      // Attach progressions to corresponding exercises in each day
+      let maxWeeks = 1;
+      for (const dayKey of ["G1", "G2", "G3", "G4"]) {
+        for (const ex of days[dayKey]) {
+          ex.weeks = [ex.prescription];
+          if (ex.lift && progressions[ex.lift] && progressions[ex.lift][dayKey].length) {
+            const pList = progressions[ex.lift][dayKey];
+            const normW1 = normalizeCompact(ex.prescription);
+            pList.forEach((pLine, idx) => {
+              if (idx === 0 && normalizeCompact(pLine) === normW1) return;
+              ex.weeks.push(pLine);
+            });
+          }
+          if (ex.weeks.length > maxWeeks) maxWeeks = ex.weeks.length;
+        }
+      }
+
+      return {
+        id: "prog_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
+        name: name.trim() || "Scheda MRPL",
+        createdAt: new Date().toISOString(),
+        totalWeeks: Math.max(4, maxWeeks),
+        dayWeeks: { G1: 1, G2: 1, G3: 1, G4: 1 },
+        days
+      };
+    }
+
+    function normalizeCompact(s) {
+      return (s || "").toLowerCase().replace(/[^a-z0-9%@]/g, "");
+    }
+
+    function splitExerciseNameAndPrescription(line) {
+      const lift = detectLift(line);
+      if (lift) {
+        const m = line.match(/^(squat|panca|stacco)\s*(.*)$/i);
+        const cap = lift.charAt(0).toUpperCase() + lift.slice(1);
+        return { name: cap, prescription: (m && m[2]) ? m[2].trim() : line };
+      }
+      // Split before first set pattern like 4x12, 12-10-8, 3@6, 75%
+      const idx = line.search(/\b(\d+\s*x\s*\d+|\d+-\d+|\d+@\d+|\d+%)/i);
+      if (idx > 2) {
+        return {
+          name: line.slice(0, idx).trim(),
+          prescription: line.slice(idx).trim()
+        };
+      }
+      return { name: line, prescription: "" };
+    }
+
+    function calcKg(pct, lift) {
+      if (!lift || !state.maxes[lift]) return "";
+      const raw = (Number(state.maxes[lift]) * Number(pct)) / 100;
+      const step = Number(state.roundStep) || 2.5;
+      const rounded = Math.round(raw / step) * step;
+      return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1).replace(/\.0$/, "");
+    }
+
+    function extractTechBadges(text) {
+      const badges = [];
+      const low = text.toLowerCase();
+      if (/\bds\s*\d*/i.test(text)) {
+        const m = text.match(/ds\s*\d+"?/i);
+        badges.push(`${m[0].toUpperCase()} — Discesa e Salita`);
+      }
+      if (/finc/i.test(low)) {
+        const m = text.match(/finc\s*[\d"']*(?:sec)?/i);
+        badges.push(`${(m ? m[0] : "FINC").toUpperCase()} — Fermo a incastro`);
+      }
+      if (/board\s*\d*\s*cm/i.test(low)) {
+        const m = text.match(/board\s*\d*\s*cm/i);
+        badges.push(m[0]);
+      }
+      if (/no\s*fasce/i.test(low)) {
+        badges.push("No fasce");
+      }
+      return badges;
+    }
+
+    function expandPrescriptionToSets(prescription, lift) {
+      const sets = [];
+      const text = (prescription || "").trim();
+      if (!text) return [{ reps: "", kg: "", hint: "Serie libera" }];
+
+      const chunks = text.split(",").map(c => c.trim()).filter(Boolean);
+
+      for (const chunk of chunks) {
+        let matched = false;
+
+        // 1. Backoff e.g. -7% 2x2 or -10% 3x1
+        const backoff = chunk.match(/-\s*(\d+(?:[.,]\d+)?)\s*%\s*(\d+)\s*x\s*(\d+)/i);
+        if (backoff) {
+          const drop = backoff[1];
+          const sCount = parseInt(backoff[2], 10);
+          const reps = backoff[3];
+          for (let i = 0; i < sCount; i++) {
+            sets.push({ reps, kg: "", hint: `-${drop}% dal top set` });
+          }
+          matched = true;
+        }
+
+        // 2. RPE set e.g. 4@6 (max 75%) or 1@8(max 90%)
+        if (!matched) {
+          const rpe = chunk.match(/(\d+)\s*@\s*(\d+(?:[.,]\d+)?)(?:\s*\(\s*max\s*(\d+(?:[.,]\d+)?)\s*(%|kg)?\s*\))?/i);
+          if (rpe) {
+            const reps = rpe[1];
+            const rpeVal = rpe[2];
+            const maxNum = rpe[3] ? parseFloat(rpe[3].replace(",", ".")) : null;
+            const unit = rpe[4] || (maxNum && maxNum <= 105 ? "%" : "kg");
+            let kg = "";
+            let hint = `RPE ${rpeVal}`;
+            if (maxNum) {
+              if (unit === "%") {
+                kg = calcKg(maxNum, lift);
+                hint = `RPE ${rpeVal} • max ${maxNum}%`;
+              } else {
+                kg = String(maxNum);
+                hint = `RPE ${rpeVal} • max ${maxNum} kg`;
+              }
+            }
+            sets.push({ reps, kg, hint });
+            matched = true;
+          }
+        }
+
+        // 3. Sets x Reps x Load e.g. 2x8x55%, 3x4x80, 5x2x70kg
+        if (!matched) {
+          const sxl = chunk.match(/(\d+)\s*x\s*(\d+(?:\/\d+)?)\s*x\s*(\d+(?:[.,]\d+)?)\s*(%|kg)?/i);
+          if (sxl) {
+            const sCount = parseInt(sxl[1], 10);
+            const reps = sxl[2];
+            const val = parseFloat(sxl[3].replace(",", "."));
+            const explicitUnit = sxl[4];
+            const isPct = explicitUnit === "%" || (!explicitUnit && lift && val <= 105 && !/kg/i.test(chunk));
+            const kg = isPct ? calcKg(val, lift) : String(val);
+            const hint = isPct ? `${val}%` : `${val} kg`;
+            for (let i = 0; i < sCount; i++) {
+              sets.push({ reps, kg, hint });
+            }
+            matched = true;
+          }
+        }
+
+        // 4. Ladder with % e.g. 75% 3-3-4-5 or 80% 2-3-4-5
+        if (!matched) {
+          const ladder = chunk.match(/(\d+(?:[.,]\d+)?)\s*%\s*(\d+(?:-\d+)+)/i);
+          if (ladder) {
+            const pct = parseFloat(ladder[1].replace(",", "."));
+            const kg = calcKg(pct, lift);
+            const repArr = ladder[2].split("-");
+            for (const r of repArr) {
+              sets.push({ reps: r, kg, hint: `${pct}%` });
+            }
+            matched = true;
+          }
+        }
+
+        // 5. AMRAP e.g. 80% amrap
+        if (!matched) {
+          const amrap = chunk.match(/(\d+(?:[.,]\d+)?)\s*%\s*amrap/i);
+          if (amrap) {
+            const pct = parseFloat(amrap[1].replace(",", "."));
+            sets.push({ reps: "AMRAP", kg: calcKg(pct, lift), hint: `${pct}% AMRAP` });
+            matched = true;
+          }
+        }
+
+        // 6. Single/Reps x Load e.g. +1x75%, 2x75%, 5x120, 1x160kg
+        if (!matched) {
+          const rxl = chunk.match(/\+?\s*(\d+(?:\/\d+)?)\s*x\s*(\d+(?:[.,]\d+)?)\s*(%|kg)/i);
+          if (rxl) {
+            const reps = rxl[1];
+            const val = parseFloat(rxl[2].replace(",", "."));
+            const isPct = rxl[3] === "%";
+            const kg = isPct ? calcKg(val, lift) : String(val);
+            sets.push({ reps, kg, hint: isPct ? `${val}%` : `${val} kg` });
+            matched = true;
+          }
+        }
+
+        // 7. Pyramid reps e.g. 12-10-10-8
+        if (!matched) {
+          const pyr = chunk.match(/\b(\d+(?:-\d+){1,6})\b/);
+          if (pyr) {
+            const repArr = pyr[1].split("-");
+            for (const r of repArr) {
+              sets.push({ reps: r, kg: "", hint: "Carico" });
+            }
+            matched = true;
+          }
+        }
+
+        // 8. Standard Sets x Reps e.g. 4x12, 3x10, 2x8
+        if (!matched) {
+          const sxr = chunk.match(/\b(\d+)\s*x\s*(\d+(?:\/\d+)?)\b/i);
+          if (sxr) {
+            const sCount = parseInt(sxr[1], 10);
+            const reps = sxr[2];
+            for (let i = 0; i < sCount; i++) {
+              sets.push({ reps, kg: "", hint: "Carico" });
+            }
+            matched = true;
+          }
+        }
+
+        // 9. Standalone max % e.g. 5 (max 78%)
+        if (!matched) {
+          const maxOnly = chunk.match(/(\d+)\s*\(\s*max\s*(\d+(?:[.,]\d+)?)\s*(%|kg)?\s*\)/i);
+          if (maxOnly) {
+            const reps = maxOnly[1];
+            const val = parseFloat(maxOnly[2].replace(",", "."));
+            const isPct = maxOnly[3] !== "kg";
+            sets.push({
+              reps,
+              kg: isPct ? calcKg(val, lift) : String(val),
+              hint: isPct ? `max ${val}%` : `max ${val} kg`
+            });
+            matched = true;
+          }
+        }
+
+        if (!matched && chunk.length > 1) {
+          sets.push({ reps: "", kg: "", hint: chunk.slice(0, 24) });
+        }
+      }
+
+      return sets.length ? sets : [{ reps: "", kg: "", hint: "Serie" }];
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          state = JSON.parse(raw);
+          return;
+        }
+      } catch (e) {}
+
+      const starter = parseProgramText("Scheda 2 — Marco Ragusi (Esempio)", STARTER_PROGRAM_TEXT);
+      state = {
+        maxes: { squat: 160, panca: 100, stacco: 185 },
+        roundStep: 2.5,
+        activeProgramId: starter.id,
+        activeDay: "G1",
+        programs: [starter],
+        sessionDrafts: {},
+        history: [],
+        timerDefaultSec: 180,
+        timerAutoStart: true
+      };
+      saveState();
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function getActiveProgram() {
+      return state.programs.find(p => p.id === state.activeProgramId) || state.programs[0];
+    }
+
+    function getDraftKey(progId, day, week) {
+      return `${progId}__${day}__W${week}`;
+    }
+
+    function switchView(viewName) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById("view-" + viewName).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.view === viewName);
+      });
+      if (viewName === "workout") renderWorkout();
+      if (viewName === "programs") renderPrograms();
+      if (viewName === "maxes") renderMaxes();
+      if (viewName === "history") renderHistory();
+    }
+
+    function renderWorkout() {
+      const prog = getActiveProgram();
+      if (!prog) return;
+
+      document.getElementById("headerSubtitle").textContent = prog.name;
+
+      // Day tabs
+      const tabsEl = document.getElementById("dayTabs");
+      tabsEl.innerHTML = ["G1", "G2", "G3", "G4"].map(d => {
+        const w = prog.dayWeeks[d] || 1;
+        const active = state.activeDay === d ? "active" : "";
+        return `
+          <div class="day-tab ${active}" onclick="selectDay('${d}')">
+            <strong>${d}</strong>
+            <small>Sett. ${w}/${prog.totalWeeks}</small>
+          </div>`;
+      }).join("");
+
+      const day = state.activeDay;
+      const curWeek = prog.dayWeeks[day] || 1;
+      document.getElementById("weekTitle").textContent = `${day} — Settimana ${curWeek} di ${prog.totalWeeks}`;
+      document.getElementById("programLabel").textContent = prog.name;
+
+      const finishBtn = document.getElementById("finishDayBtn");
+      if (curWeek < prog.totalWeeks) {
+        finishBtn.textContent = `✓ Completa ${day} e passa a Settimana ${curWeek + 1}`;
+      } else {
+        finishBtn.textContent = `✓ Completa ${day} (Ultima settimana del blocco)`;
+      }
+
+      const exercises = prog.days[day] || [];
+      const draftKey = getDraftKey(prog.id, day, curWeek);
+      if (!state.sessionDrafts[draftKey]) state.sessionDrafts[draftKey] = {};
+      const draft = state.sessionDrafts[draftKey];
+
+      const container = document.getElementById("exercisesContainer");
+      if (!exercises.length) {
+        container.innerHTML = `<div class="card"><p class="help-text">Nessun esercizio trovato per ${day}. Vai su <strong>Schede</strong> per importare la tua programmazione.</p></div>`;
+        return;
+      }
+
+      container.innerHTML = exercises.map((ex, exIdx) => {
+        const weekPresc = ex.weeks[curWeek - 1] || ex.weeks[ex.weeks.length - 1] || ex.prescription;
+        const fullTextForBadges = ex.raw + " " + weekPresc;
+        const techBadges = extractTechBadges(fullTextForBadges);
+        const generatedSets = expandPrescriptionToSets(weekPresc, ex.lift);
+
+        if (!draft[ex.id]) draft[ex.id] = {};
+
+        const setsHtml = generatedSets.map((s, sIdx) => {
+          const saved = draft[ex.id][sIdx] || {};
+          const kgVal = saved.kg !== undefined ? saved.kg : s.kg;
+          const repsVal = saved.reps !== undefined ? saved.reps : s.reps;
+          const done = !!saved.done;
+          return `
+            <div class="set-row ${done ? "completed" : ""}" id="row_${exIdx}_${sIdx}">
+              <div class="set-num">#${sIdx + 1}</div>
+              <div class="set-input-wrap">
+                <label>KG (${s.hint})</label>
+                <input class="set-input" type="text" inputmode="decimal" value="${escapeHtml(kgVal)}"
+                  placeholder="kg"
+                  onchange="updateSet('${ex.id}', ${sIdx}, 'kg', this.value)" />
+              </div>
+              <div class="set-input-wrap">
+                <label>RIPETIZIONI</label>
+                <input class="set-input" type="text" inputmode="numeric" value="${escapeHtml(repsVal)}"
+                  placeholder="reps"
+                  onchange="updateSet('${ex.id}', ${sIdx}, 'reps', this.value)" />
+              </div>
+              <button class="check-btn" onclick="toggleSetDone('${ex.id}', ${sIdx}, 'row_${exIdx}_${sIdx}', '${escapeAttr(kgVal)}', '${escapeAttr(repsVal)}')">
+                ${done ? "✓" : "○"}
+              </button>
+            </div>`;
+        }).join("");
+
+        return `
+          <div class="ex-card ${ex.lift ? "main-lift" : ""}">
+            <div class="ex-header">
+              <div class="ex-name">${escapeHtml(ex.name)}</div>
+              <div class="ex-prescription">${escapeHtml(weekPresc)}</div>
+              <div class="badges">
+                ${ex.lift ? `<span class="badge badge-lift">1RM ${ex.lift.toUpperCase()}: ${state.maxes[ex.lift] || 0} kg</span>` : ""}
+                ${techBadges.map(b => `<span class="badge badge-tech">${escapeHtml(b)}</span>`).join("")}
+              </div>
+            </div>
+            <div class="sets-table">${setsHtml}</div>
+          </div>`;
+      }).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return String(str ?? "").replace(/'/g, "\\'");
+    }
+
+    function selectDay(day) {
+      state.activeDay = day;
+      saveState();
+      renderWorkout();
+    }
+
+    function changeDayWeek(delta) {
+      const prog = getActiveProgram();
+      if (!prog) return;
+      const cur = prog.dayWeeks[state.activeDay] || 1;
+      const next = Math.min(prog.totalWeeks, Math.max(1, cur + delta));
+      prog.dayWeeks[state.activeDay] = next;
+      saveState();
+      renderWorkout();
+    }
+
+    function updateSet(exId, setIdx, field, value) {
+      const prog = getActiveProgram();
+      const key = getDraftKey(prog.id, state.activeDay, prog.dayWeeks[state.activeDay] || 1);
+      if (!state.sessionDrafts[key]) state.sessionDrafts[key] = {};
+      if (!state.sessionDrafts[key][exId]) state.sessionDrafts[key][exId] = {};
+      if (!state.sessionDrafts[key][exId][setIdx]) state.sessionDrafts[key][exId][setIdx] = {};
+      state.sessionDrafts[key][exId][setIdx][field] = value;
+      saveState();
+    }
+
+    function toggleSetDone(exId, setIdx, rowId, defaultKg, defaultReps) {
+      unlockAudio();
+      const prog = getActiveProgram();
+      const key = getDraftKey(prog.id, state.activeDay, prog.dayWeeks[state.activeDay] || 1);
+      if (!state.sessionDrafts[key]) state.sessionDrafts[key] = {};
+      if (!state.sessionDrafts[key][exId]) state.sessionDrafts[key][exId] = {};
+      const entry = state.sessionDrafts[key][exId][setIdx] || { kg: defaultKg, reps: defaultReps, done: false };
+      entry.done = !entry.done;
+      state.sessionDrafts[key][exId][setIdx] = entry;
+      saveState();
+
+      const row = document.getElementById(rowId);
+      if (row) {
+        row.classList.toggle("completed", entry.done);
+        row.querySelector(".check-btn").textContent = entry.done ? "✓" : "○";
+      }
+
+      if (entry.done && state.timerAutoStart) {
+        startTimer(state.timerDefaultSec || 180);
+      }
+    }
+
+    function finishWorkoutDay() {
+      const prog = getActiveProgram();
+      if (!prog) return;
+      const day = state.activeDay;
+      const week = prog.dayWeeks[day] || 1;
+      const key = getDraftKey(prog.id, day, week);
+      const draft = state.sessionDrafts[key] || {};
+      const exercises = prog.days[day] || [];
+
+      const summaryExercises = exercises.map(ex => {
+        const weekPresc = ex.weeks[week - 1] || ex.weeks[ex.weeks.length - 1] || ex.prescription;
+        const baseSets = expandPrescriptionToSets(weekPresc, ex.lift);
+        const logged = baseSets.map((s, idx) => {
+          const d = (draft[ex.id] && draft[ex.id][idx]) || {};
+          return {
+            kg: d.kg !== undefined ? d.kg : s.kg,
+            reps: d.reps !== undefined ? d.reps : s.reps,
+            done: !!d.done
+          };
+        });
+        return { name: ex.name, prescription: weekPresc, sets: logged };
+      });
+
+      state.history.unshift({
+        id: "hist_" + Date.now(),
+        date: new Date().toLocaleString("it-IT", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }),
+        programName: prog.name,
+        day,
+        week,
+        exercises: summaryExercises
+      });
+
+      delete state.sessionDrafts[key];
+
+      if (week < prog.totalWeeks) {
+        prog.dayWeeks[day] = week + 1;
+        showToast(`${day} completato! Caricata Settimana ${week + 1}`);
+      } else {
+        showToast(`${day} (Settimana ${week}) salvato nello storico!`);
+      }
+
+      saveState();
+      renderWorkout();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // --- PROGRAMS & PDF IMPORT ---
+    function renderPrograms() {
+      const listEl = document.getElementById("programsList");
+      listEl.innerHTML = state.programs.map(p => {
+        const active = p.id === state.activeProgramId;
+        return `
+          <div class="program-item ${active ? "active" : ""}">
+            <div>
+              <strong>${escapeHtml(p.name)}</strong>
+              <div class="help-text">${p.totalWeeks} settimane • G1:S${p.dayWeeks.G1} G2:S${p.dayWeeks.G2} G3:S${p.dayWeeks.G3} G4:S${p.dayWeeks.G4}</div>
+            </div>
+            <div style="display:flex;gap:6px;">
+              ${active ? `<span class="badge badge-lift">Attiva</span>` : `<button class="btn btn-sm btn-primary" onclick="activateProgram('${p.id}')">Usa</button>`}
+              ${state.programs.length > 1 ? `<button class="btn btn-sm btn-danger" onclick="deleteProgram('${p.id}')">✕</button>` : ""}
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function activateProgram(id) {
+      state.activeProgramId = id;
+      saveState();
+      renderPrograms();
+      showToast("Scheda attivata");
+    }
+
+    function deleteProgram(id) {
+      if (!confirm("Eliminare questa scheda?")) return;
+      state.programs = state.programs.filter(p => p.id !== id);
+      if (state.activeProgramId === id && state.programs.length) {
+        state.activeProgramId = state.programs[0].id;
+      }
+      saveState();
+      renderPrograms();
+    }
+
+    function importProgramFromText() {
+      const name = document.getElementById("programNameInput").value.trim() || ("Scheda " + (state.programs.length + 1));
+      const text = document.getElementById("programTextInput").value.trim();
+      if (!text) {
+        showToast("Incolla il testo o carica un PDF prima di importare");
+        return;
+      }
+      const parsed = parseProgramText(name, text);
+      const totalEx = ["G1", "G2", "G3", "G4"].reduce((acc, d) => acc + parsed.days[d].length, 0);
+      if (totalEx === 0) {
+        showToast("Non ho trovato giorni G1–G4 nel testo. Controlla il formato.");
+        return;
+      }
+      state.programs.unshift(parsed);
+      state.activeProgramId = parsed.id;
+      state.activeDay = "G1";
+      saveState();
+      document.getElementById("programNameInput").value = "";
+      document.getElementById("programTextInput").value = "";
+      document.getElementById("pdfStatus").textContent = "";
+      showToast(`Scheda "${parsed.name}" importata (${parsed.totalWeeks} settimane)`);
+      switchView("workout");
+    }
+
+    async function ensurePdfJsLoaded() {
+      if (window.pdfjsLib) return true;
+      return new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+        s.onload = () => {
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+            "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+          resolve(true);
+        };
+        s.onerror = () => reject(new Error("Impossibile caricare il lettore PDF online."));
+        document.head.appendChild(s);
+      });
+    }
+
+    async function handlePdfUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const statusEl = document.getElementById("pdfStatus");
+      statusEl.textContent = "Lettura PDF in corso...";
+
+      const nameInput = document.getElementById("programNameInput");
+      if (!nameInput.value.trim()) {
+        nameInput.value = file.name.replace(/\.pdf$/i, "");
+      }
+
+      try {
+        await ensurePdfJsLoaded();
+        const arrayBuffer = await file.arrayBuffer();
+        const pdf = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+        let fullText = "";
+
+        for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+          const page = await pdf.getPage(pageNum);
+          const content = await page.getTextContent();
+          const rows = [];
+
+          for (const item of content.items) {
+            if (!item.str || !item.str.trim()) continue;
+            const y = Math.round(item.transform[5]);
+            const x = item.transform[4];
+            let row = rows.find(r => Math.abs(r.y - y) <= 4);
+            if (!row) {
+              row = { y, items: [] };
+              rows.push(row);
+            }
+            row.items.push({ x, str: item.str });
+          }
+
+          rows.sort((a, b) => b.y - a.y);
+          for (const row of rows) {
+            row.items.sort((a, b) => a.x - b.x);
+            fullText += row.items.map(i => i.str).join(" ").replace(/\s+/g, " ").trim() + "\n";
+          }
+        }
+
+        if (!fullText.trim()) {
+          statusEl.textContent = "Questo PDF sembra un'immagine scansionata senza testo selezionabile: incolla il testo manualmente qui sotto.";
+          return;
+        }
+
+        document.getElementById("programTextInput").value = fullText.trim();
+        statusEl.textContent = `PDF letto (${pdf.numPages} pagine). Controlla il testo qui sotto e premi "Importa e attiva scheda".`;
+      } catch (err) {
+        statusEl.textContent = "Errore lettura PDF: verifica la connessione oppure incolla il testo della scheda qui sotto.";
+      }
+    }
+
+    // --- MAXES ---
+    function renderMaxes() {
+      document.getElementById("maxSquat").value = state.maxes.squat || "";
+      document.getElementById("maxPanca").value = state.maxes.panca || "";
+      document.getElementById("maxStacco").value = state.maxes.stacco || "";
+      document.getElementById("roundStepSelect").value = String(state.roundStep || 2.5);
+      document.getElementById("statSquat").textContent = `${state.maxes.squat || 0} kg`;
+      document.getElementById("statPanca").textContent = `${state.maxes.panca || 0} kg`;
+      document.getElementById("statStacco").textContent = `${state.maxes.stacco || 0} kg`;
+    }
+
+    function saveMaxes() {
+      state.maxes.squat = parseFloat(document.getElementById("maxSquat").value) || 0;
+      state.maxes.panca = parseFloat(document.getElementById("maxPanca").value) || 0;
+      state.maxes.stacco = parseFloat(document.getElementById("maxStacco").value) || 0;
+      state.roundStep = parseFloat(document.getElementById("roundStepSelect").value) || 2.5;
+      // Clear uncompleted draft kg defaults so new 1RM recalculates immediately
+      state.sessionDrafts = {};
+      saveState();
+      renderMaxes();
+      showToast("Massimali aggiornati! Tutti i carichi in % sono stati ricalcolati.");
+    }
+
+    // --- HISTORY ---
+    function renderHistory() {
+      const list = document.getElementById("historyList");
+      if (!state.history.length) {
+        list.innerHTML = `<p class="help-text">Nessun allenamento ancora salvato. Completa un giorno dalla schermata Allenamento per vederlo qui.</p>`;
+        return;
+      }
+      list.innerHTML = state.history.map(h => `
+        <details class="history-item">
+          <summary>
+            <span>${escapeHtml(h.day)} • Sett. ${h.week} — ${escapeHtml(h.programName)}</span>
+            <small style="color:var(--muted);font-weight:500;">${escapeHtml(h.date)}</small>
+          </summary>
+          <div class="history-detail">
+            ${h.exercises.map(ex => {
+              const setsStr = ex.sets.map(s => `${s.kg || "-"}kg×${s.reps || "-"}${s.done ? "✓" : ""}`).join(" | ");
+              return `<div style="margin-bottom:6px;"><strong style="color:var(--text);">${escapeHtml(ex.name)}:</strong> ${escapeHtml(setsStr)}</div>`;
+            }).join("")}
+          </div>
+        </details>
+      `).join("");
+    }
+
+    function clearHistory() {
+      if (!confirm("Vuoi cancellare tutto lo storico degli allenamenti?")) return;
+      state.history = [];
+      saveState();
+      renderHistory();
+      showToast("Storico svuotato");
+    }
+
+    // --- BACKUP ---
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "mrpl-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!parsed.maxes || !parsed.programs) throw new Error();
+          state = parsed;
+          saveState();
+          renderMaxes();
+          showToast("Backup ripristinato con successo!");
+        } catch (e) {
+          showToast("File backup non valido");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // --- REST TIMER WITH AUDIO + VIBRATION ---
+    function unlockAudio() {
+      try {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+      } catch (e) {}
+    }
+
+    function playFinishBeep() {
+      try {
+        unlockAudio();
+        if (!audioCtx) return;
+        [0, 0.28, 0.56].forEach((delay, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = idx === 2 ? 1046 : 880;
+          gain.gain.setValueAtTime(0.001, audioCtx.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(0.5, audioCtx.currentTime + delay + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + 0.22);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(audioCtx.currentTime + delay);
+          osc.stop(audioCtx.currentTime + delay + 0.24);
+        });
+      } catch (e) {}
+      if (navigator.vibrate) {
+        navigator.vibrate([300, 150, 300, 150, 500]);
+      }
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.ceil(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+    }
+
+    function updateTimerUI(finished = false) {
+      const display = formatTime(timerRemainingSec);
+      document.getElementById("timerDisplay").textContent = display;
+      const pill = document.getElementById("timerPill");
+      const pillText = document.getElementById("timerPillText");
+      const pauseBtn = document.getElementById("timerPauseBtn");
+
+      pill.classList.remove("running", "done");
+      if (finished) {
+        pill.classList.add("done");
+        pillText.textContent = "FINE!";
+        pauseBtn.textContent = "Riavvia";
+      } else if (timerRunning) {
+        pill.classList.add("running");
+        pillText.textContent = display;
+        pauseBtn.textContent = "Pausa";
+      } else {
+        pillText.textContent = timerRemainingSec > 0 ? display : "Riposo";
+        pauseBtn.textContent = "Avvia";
+      }
+    }
+
+    function toggleTimerDrawer() {
+      unlockAudio();
+      document.getElementById("timerDrawer").classList.toggle("open");
+    }
+
+    function startTimer(seconds) {
+      unlockAudio();
+      clearInterval(timerInterval);
+      timerRemainingSec = seconds;
+      timerEndTime = Date.now() + seconds * 1000;
+      timerRunning = true;
+      updateTimerUI(false);
+
+      timerInterval = setInterval(() => {
+        const diff = (timerEndTime - Date.now()) / 1000;
+        if (diff <= 0) {
+          clearInterval(timerInterval);
+          timerRemainingSec = 0;
+          timerRunning = false;
+          updateTimerUI(true);
+          playFinishBeep();
+          showToast("⏱ Recupero terminato! Tocca a te!");
+        } else {
+          timerRemainingSec = diff;
+          updateTimerUI(false);
+        }
+      }, 250);
+    }
+
+    function togglePauseTimer() {
+      unlockAudio();
+      if (timerRunning) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        updateTimerUI(false);
+      } else {
+        startTimer(timerRemainingSec > 1 ? timerRemainingSec : (state.timerDefaultSec || 180));
+      }
+    }
+
+    function adjustTimer(delta) {
+      const next = Math.max(5, Math.ceil(timerRemainingSec) + delta);
+      if (timerRunning) {
+        startTimer(next);
+      } else {
+        timerRemainingSec = next;
+        updateTimerUI(false);
+      }
+    }
+
+    function stopTimer() {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      timerRemainingSec = state.timerDefaultSec || 180;
+      updateTimerUI(false);
+    }
+
+    function saveTimerPrefs() {
+      state.timerAutoStart = document.getElementById("autoStartTimerToggle").checked;
+      state.timerDefaultSec = Math.max(10, parseInt(document.getElementById("defaultRestInput").value, 10) || 180);
+      saveState();
+      if (!timerRunning) {
+        timerRemainingSec = state.timerDefaultSec;
+        updateTimerUI(false);
+      }
+    }
+
+    // --- INIT ---
+    loadState();
+    document.getElementById("autoStartTimerToggle").checked = !!state.timerAutoStart;
+    document.getElementById("defaultRestInput").value = state.timerDefaultSec || 180;
+    timerRemainingSec = state.timerDefaultSec || 180;
+    updateTimerUI(false);
+    renderWorkout();
+  </script>
+</body>
+</html>
