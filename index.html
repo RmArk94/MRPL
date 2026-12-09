@@ -38,6 +38,86 @@
       min-height: 100vh;
     }
 
+    body.locked {
+      overflow: hidden;
+    }
+
+    /* SCHERMATA PIN */
+    .pin-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .pin-overlay.hidden {
+      display: none;
+    }
+
+    .pin-box {
+      width: 100%;
+      max-width: 340px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px 20px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .pin-box img {
+      width: 84px;
+      height: 84px;
+      border-radius: 18px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: #ece8dc;
+      margin-bottom: 12px;
+    }
+
+    .pin-box h2 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      letter-spacing: 1px;
+    }
+
+    .pin-box p {
+      margin: 0 0 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .pin-input {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 22px;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: 6px;
+      margin-bottom: 12px;
+    }
+
+    .pin-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .pin-error {
+      color: #fca5a5;
+      font-size: 13px;
+      font-weight: 700;
+      min-height: 18px;
+      margin-top: 10px;
+    }
+
     header {
       position: sticky;
       top: 0;
@@ -544,7 +624,27 @@
     }
   </style>
 </head>
-<body>
+<body class="locked">
+
+  <!-- SCHERMATA DI ACCESSO CON PIN -->
+  <div class="pin-overlay" id="pinOverlay">
+    <div class="pin-box">
+      <img src="mrpl.jpg" alt="MRPL" onerror="this.style.display='none'" />
+      <h2>MRPL</h2>
+      <p>Inserisci il PIN per accedere all'app</p>
+      <input
+        type="password"
+        id="pinInput"
+        class="pin-input"
+        inputmode="numeric"
+        autocomplete="off"
+        placeholder="••••"
+        onkeydown="if(event.key==='Enter') verifyPin()"
+      />
+      <button class="btn btn-primary btn-full" onclick="verifyPin()">Sblocca</button>
+      <div class="pin-error" id="pinError"></div>
+    </div>
+  </div>
 
   <header>
     <div class="brand">
@@ -697,14 +797,15 @@
       </div>
 
       <div class="card">
-        <div class="card-title">Backup dati</div>
-        <p class="help-text">Esporta un file di backup se cambi telefono o vuoi salvare il tuo storico.</p>
+        <div class="card-title">Backup e sicurezza</div>
+        <p class="help-text">Esporta un file di backup se cambi telefono oppure blocca manualmente l'app con il PIN.</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button class="btn btn-sm" onclick="exportBackup()">Esporta JSON</button>
           <label class="btn btn-sm" style="margin:0;">
             Importa JSON
             <input type="file" accept=".json,application/json" style="display:none;" onchange="importBackup(event)" />
           </label>
+          <button class="btn btn-sm btn-danger" onclick="lockApp()">🔒 Blocca con PIN</button>
         </div>
       </div>
     </section>
@@ -739,7 +840,47 @@
   <div class="toast" id="toast"></div>
 
   <script>
+    // =========================================================
+    // CAMBIA QUI IL TUO PIN DI ACCESSO (lascia le virgolette)
+    // =========================================================
+    const ACCESS_PIN = "0698";
+
+    const PIN_STORAGE_KEY = "mrpl_unlocked_pin_v1";
     const STORAGE_KEY = "mrpl_app_state_v1";
+
+    function checkPinLock() {
+      const savedPin = localStorage.getItem(PIN_STORAGE_KEY);
+      const overlay = document.getElementById("pinOverlay");
+      if (savedPin === ACCESS_PIN) {
+        overlay.classList.add("hidden");
+        document.body.classList.remove("locked");
+      } else {
+        overlay.classList.remove("hidden");
+        document.body.classList.add("locked");
+      }
+    }
+
+    function verifyPin() {
+      const input = document.getElementById("pinInput");
+      const error = document.getElementById("pinError");
+      if (input.value.trim() === ACCESS_PIN) {
+        localStorage.setItem(PIN_STORAGE_KEY, ACCESS_PIN);
+        input.value = "";
+        error.textContent = "";
+        document.getElementById("pinOverlay").classList.add("hidden");
+        document.body.classList.remove("locked");
+        showToast("Accesso effettuato!");
+      } else {
+        error.textContent = "PIN errato. Riprova.";
+        input.value = "";
+        input.focus();
+      }
+    }
+
+    function lockApp() {
+      localStorage.removeItem(PIN_STORAGE_KEY);
+      checkPinLock();
+    }
 
     const STARTER_PROGRAM_TEXT = `Programmazione Marco Ragusi — Scheda 2
 Durata 4 settimane
@@ -809,7 +950,6 @@ Finc1"+Salita 5"
     let state = null;
     let audioCtx = null;
 
-    // Timer state
     let timerInterval = null;
     let timerEndTime = null;
     let timerRemainingSec = 180;
@@ -893,7 +1033,6 @@ Finc1"+Salita 5"
         }
       }
 
-      // Parse Progressioni
       const progressions = {
         squat: { G1: [], G2: [], G3: [], G4: [] },
         panca: { G1: [], G2: [], G3: [], G4: [] },
@@ -920,7 +1059,6 @@ Finc1"+Salita 5"
         }
         if (!curLift || !curDay) continue;
 
-        // Check if it is a variant header without numbers/sets (e.g. "Finc 1 sec", "Salita controllata")
         const hasWorkload = /(\d+\s*x\s*\d+|\d+\s*@\s*\d+|\d+\s*%|\d+\s*-\s*\d+)/i.test(line);
         if (!hasWorkload) {
           variantPrefix = line;
@@ -944,7 +1082,6 @@ Finc1"+Salita 5"
         }
       }
 
-      // Attach progressions to corresponding exercises in each day
       let maxWeeks = 1;
       for (const dayKey of ["G1", "G2", "G3", "G4"]) {
         for (const ex of days[dayKey]) {
@@ -982,7 +1119,6 @@ Finc1"+Salita 5"
         const cap = lift.charAt(0).toUpperCase() + lift.slice(1);
         return { name: cap, prescription: (m && m[2]) ? m[2].trim() : line };
       }
-      // Split before first set pattern like 4x12, 12-10-8, 3@6, 75%
       const idx = line.search(/\b(\d+\s*x\s*\d+|\d+-\d+|\d+@\d+|\d+%)/i);
       if (idx > 2) {
         return {
@@ -1032,7 +1168,6 @@ Finc1"+Salita 5"
       for (const chunk of chunks) {
         let matched = false;
 
-        // 1. Backoff e.g. -7% 2x2 or -10% 3x1
         const backoff = chunk.match(/-\s*(\d+(?:[.,]\d+)?)\s*%\s*(\d+)\s*x\s*(\d+)/i);
         if (backoff) {
           const drop = backoff[1];
@@ -1044,7 +1179,6 @@ Finc1"+Salita 5"
           matched = true;
         }
 
-        // 2. RPE set e.g. 4@6 (max 75%) or 1@8(max 90%)
         if (!matched) {
           const rpe = chunk.match(/(\d+)\s*@\s*(\d+(?:[.,]\d+)?)(?:\s*\(\s*max\s*(\d+(?:[.,]\d+)?)\s*(%|kg)?\s*\))?/i);
           if (rpe) {
@@ -1068,7 +1202,6 @@ Finc1"+Salita 5"
           }
         }
 
-        // 3. Sets x Reps x Load e.g. 2x8x55%, 3x4x80, 5x2x70kg
         if (!matched) {
           const sxl = chunk.match(/(\d+)\s*x\s*(\d+(?:\/\d+)?)\s*x\s*(\d+(?:[.,]\d+)?)\s*(%|kg)?/i);
           if (sxl) {
@@ -1086,7 +1219,6 @@ Finc1"+Salita 5"
           }
         }
 
-        // 4. Ladder with % e.g. 75% 3-3-4-5 or 80% 2-3-4-5
         if (!matched) {
           const ladder = chunk.match(/(\d+(?:[.,]\d+)?)\s*%\s*(\d+(?:-\d+)+)/i);
           if (ladder) {
@@ -1100,7 +1232,6 @@ Finc1"+Salita 5"
           }
         }
 
-        // 5. AMRAP e.g. 80% amrap
         if (!matched) {
           const amrap = chunk.match(/(\d+(?:[.,]\d+)?)\s*%\s*amrap/i);
           if (amrap) {
@@ -1110,7 +1241,6 @@ Finc1"+Salita 5"
           }
         }
 
-        // 6. Single/Reps x Load e.g. +1x75%, 2x75%, 5x120, 1x160kg
         if (!matched) {
           const rxl = chunk.match(/\+?\s*(\d+(?:\/\d+)?)\s*x\s*(\d+(?:[.,]\d+)?)\s*(%|kg)/i);
           if (rxl) {
@@ -1123,7 +1253,6 @@ Finc1"+Salita 5"
           }
         }
 
-        // 7. Pyramid reps e.g. 12-10-10-8
         if (!matched) {
           const pyr = chunk.match(/\b(\d+(?:-\d+){1,6})\b/);
           if (pyr) {
@@ -1135,7 +1264,6 @@ Finc1"+Salita 5"
           }
         }
 
-        // 8. Standard Sets x Reps e.g. 4x12, 3x10, 2x8
         if (!matched) {
           const sxr = chunk.match(/\b(\d+)\s*x\s*(\d+(?:\/\d+)?)\b/i);
           if (sxr) {
@@ -1148,7 +1276,6 @@ Finc1"+Salita 5"
           }
         }
 
-        // 9. Standalone max % e.g. 5 (max 78%)
         if (!matched) {
           const maxOnly = chunk.match(/(\d+)\s*\(\s*max\s*(\d+(?:[.,]\d+)?)\s*(%|kg)?\s*\)/i);
           if (maxOnly) {
@@ -1226,7 +1353,6 @@ Finc1"+Salita 5"
 
       document.getElementById("headerSubtitle").textContent = prog.name;
 
-      // Day tabs
       const tabsEl = document.getElementById("dayTabs");
       tabsEl.innerHTML = ["G1", "G2", "G3", "G4"].map(d => {
         const w = prog.dayWeeks[d] || 1;
@@ -1416,7 +1542,6 @@ Finc1"+Salita 5"
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    // --- PROGRAMS & PDF IMPORT ---
     function renderPrograms() {
       const listEl = document.getElementById("programsList");
       listEl.innerHTML = state.programs.map(p => {
@@ -1544,7 +1669,6 @@ Finc1"+Salita 5"
       }
     }
 
-    // --- MAXES ---
     function renderMaxes() {
       document.getElementById("maxSquat").value = state.maxes.squat || "";
       document.getElementById("maxPanca").value = state.maxes.panca || "";
@@ -1560,14 +1684,12 @@ Finc1"+Salita 5"
       state.maxes.panca = parseFloat(document.getElementById("maxPanca").value) || 0;
       state.maxes.stacco = parseFloat(document.getElementById("maxStacco").value) || 0;
       state.roundStep = parseFloat(document.getElementById("roundStepSelect").value) || 2.5;
-      // Clear uncompleted draft kg defaults so new 1RM recalculates immediately
       state.sessionDrafts = {};
       saveState();
       renderMaxes();
       showToast("Massimali aggiornati! Tutti i carichi in % sono stati ricalcolati.");
     }
 
-    // --- HISTORY ---
     function renderHistory() {
       const list = document.getElementById("historyList");
       if (!state.history.length) {
@@ -1598,7 +1720,6 @@ Finc1"+Salita 5"
       showToast("Storico svuotato");
     }
 
-    // --- BACKUP ---
     function exportBackup() {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
@@ -1628,7 +1749,6 @@ Finc1"+Salita 5"
       reader.readAsText(file);
     }
 
-    // --- REST TIMER WITH AUDIO + VIBRATION ---
     function unlockAudio() {
       try {
         if (!audioCtx) {
@@ -1761,6 +1881,7 @@ Finc1"+Salita 5"
     }
 
     // --- INIT ---
+    checkPinLock();
     loadState();
     document.getElementById("autoStartTimerToggle").checked = !!state.timerAutoStart;
     document.getElementById("defaultRestInput").value = state.timerDefaultSec || 180;
