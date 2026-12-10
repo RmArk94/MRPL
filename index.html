@@ -38,9 +38,7 @@
       min-height: 100vh;
     }
 
-    body.locked {
-      overflow: hidden;
-    }
+    body.locked { overflow: hidden; }
 
     /* SCHERMATA PIN */
     .pin-overlay {
@@ -53,11 +51,7 @@
       justify-content: center;
       padding: 20px;
     }
-
-    .pin-overlay.hidden {
-      display: none;
-    }
-
+    .pin-overlay.hidden { display: none; }
     .pin-box {
       width: 100%;
       max-width: 340px;
@@ -68,560 +62,320 @@
       text-align: center;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
     }
-
     .pin-box img {
-      width: 84px;
-      height: 84px;
-      border-radius: 18px;
-      object-fit: cover;
-      border: 1px solid var(--border);
-      background: #ece8dc;
-      margin-bottom: 12px;
+      width: 84px; height: 84px; border-radius: 18px; object-fit: cover;
+      border: 1px solid var(--border); background: #ece8dc; margin-bottom: 12px;
     }
-
-    .pin-box h2 {
-      margin: 0 0 6px;
-      font-size: 22px;
-      letter-spacing: 1px;
-    }
-
-    .pin-box p {
-      margin: 0 0 18px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
+    .pin-box h2 { margin: 0 0 6px; font-size: 22px; letter-spacing: 1px; }
+    .pin-box p { margin: 0 0 18px; font-size: 13px; color: var(--muted); }
     .pin-input {
-      width: 100%;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 12px;
-      padding: 14px;
-      font-size: 22px;
-      font-weight: 800;
-      text-align: center;
-      letter-spacing: 6px;
-      margin-bottom: 12px;
+      width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text);
+      border-radius: 12px; padding: 14px; font-size: 22px; font-weight: 800;
+      text-align: center; letter-spacing: 6px; margin-bottom: 12px;
     }
-
-    .pin-input:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
-    .pin-error {
-      color: #fca5a5;
-      font-size: 13px;
-      font-weight: 700;
-      min-height: 18px;
-      margin-top: 10px;
-    }
+    .pin-input:focus { outline: none; border-color: var(--accent); }
+    .pin-error { color: #fca5a5; font-size: 13px; font-weight: 700; min-height: 18px; margin-top: 10px; }
 
     header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(14, 16, 19, 0.94);
-      backdrop-filter: blur(10px);
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(14, 16, 19, 0.94); backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
+    .brand { display: flex; align-items: center; gap: 10px; }
     .brand img {
-      width: 38px;
-      height: 38px;
-      border-radius: 9px;
-      object-fit: cover;
-      border: 1px solid var(--border);
-      background: #ece8dc;
+      width: 38px; height: 38px; border-radius: 9px; object-fit: cover;
+      border: 1px solid var(--border); background: #ece8dc;
     }
-
-    .brand h1 {
-      margin: 0;
-      font-size: 18px;
-      letter-spacing: 1px;
-      font-weight: 800;
-    }
-
-    .brand span {
-      display: block;
-      font-size: 11px;
-      color: var(--muted);
-      font-weight: 500;
-      letter-spacing: 0.3px;
-    }
+    .brand h1 { margin: 0; font-size: 18px; letter-spacing: 1px; font-weight: 800; }
+    .brand span { display: block; font-size: 11px; color: var(--muted); font-weight: 500; }
 
     .timer-pill {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
+      display: flex; align-items: center; gap: 6px;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      padding: 7px 12px; border-radius: 999px; font-weight: 700; font-size: 14px; cursor: pointer;
     }
-
-    .timer-pill.running {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: rgba(229, 169, 60, 0.12);
-    }
-
+    .timer-pill.running { border-color: var(--accent); color: var(--accent); background: rgba(229, 169, 60, 0.12); }
     .timer-pill.done {
-      border-color: var(--green);
-      background: rgba(34, 197, 94, 0.2);
-      color: var(--green);
+      border-color: var(--green); background: rgba(34, 197, 94, 0.2); color: var(--green);
       animation: pulse 0.7s infinite alternate;
     }
-
-    @keyframes pulse {
-      from { transform: scale(1); }
-      to { transform: scale(1.05); }
-    }
+    @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.05); } }
 
     .timer-drawer {
-      display: none;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 14px;
-      position: sticky;
-      top: 60px;
-      z-index: 45;
+      display: none; background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 14px; position: sticky; top: 60px; z-index: 45;
       box-shadow: 0 12px 30px rgba(0,0,0,0.45);
     }
-
     .timer-drawer.open { display: block; }
-
     .timer-display {
-      text-align: center;
-      font-size: 42px;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: 2px;
-      margin: 4px 0 10px;
-      color: var(--accent);
+      text-align: center; font-size: 42px; font-weight: 800;
+      font-variant-numeric: tabular-nums; letter-spacing: 2px; margin: 4px 0 10px; color: var(--accent);
     }
-
     .timer-presets, .timer-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: center;
-      margin-bottom: 10px;
+      display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 10px;
     }
 
     .btn {
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      padding: 10px 14px; border-radius: 10px; font-size: 14px; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
-
     .btn:active { transform: scale(0.97); }
-    .btn-sm { padding: 7px 11px; font-size: 13px; border-radius: 8px; }
+    .btn-sm { padding: 7px 10px; font-size: 12px; border-radius: 8px; }
     .btn-primary { background: var(--accent); color: #111; border-color: var(--accent); font-weight: 800; }
     .btn-green { background: var(--green); color: #082010; border-color: var(--green); font-weight: 800; }
     .btn-danger { background: rgba(239, 68, 68, 0.14); color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
+    .btn-blue { background: rgba(59, 130, 246, 0.16); color: #93c5fd; border-color: rgba(59, 130, 246, 0.4); }
     .btn-full { width: 100%; padding: 14px; font-size: 15px; }
 
-    main {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 14px;
-    }
-
+    main { max-width: 720px; margin: 0 auto; padding: 14px; }
     .view { display: none; }
     .view.active { display: block; }
 
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      margin-bottom: 14px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px; margin-bottom: 14px;
     }
-
     .card-title {
-      font-size: 15px;
-      font-weight: 800;
-      margin: 0 0 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      font-size: 15px; font-weight: 800; margin: 0 0 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
 
-    .day-tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
+    .day-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
     .day-tab {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 6px;
-      text-align: center;
-      cursor: pointer;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 6px; text-align: center; cursor: pointer;
     }
-
     .day-tab strong { display: block; font-size: 15px; }
     .day-tab small { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
-
-    .day-tab.active {
-      border-color: var(--accent);
-      background: rgba(229, 169, 60, 0.14);
-    }
+    .day-tab.active { border-color: var(--accent); background: rgba(229, 169, 60, 0.14); }
     .day-tab.active strong { color: var(--accent); }
 
     .week-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 14px;
-      gap: 8px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 12px; margin-bottom: 14px; gap: 8px;
     }
-
     .week-info { text-align: center; flex: 1; }
     .week-info strong { display: block; font-size: 15px; }
     .week-info small { color: var(--muted); font-size: 12px; }
 
     .ex-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      margin-bottom: 12px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px; margin-bottom: 12px;
     }
+    .ex-card.main-lift { border-left: 4px solid var(--accent); }
+    .ex-header { margin-bottom: 10px; }
+    .ex-top-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .ex-name { font-size: 16px; font-weight: 800; margin: 0 0 4px; }
+    .ex-tools { display: flex; gap: 6px; flex-shrink: 0; }
+    .ex-prescription { font-size: 13px; color: var(--muted); line-height: 1.4; word-break: break-word; }
 
-    .ex-card.main-lift {
-      border-left: 4px solid var(--accent);
-    }
-
-    .ex-header {
-      margin-bottom: 10px;
-    }
-
-    .ex-name {
-      font-size: 16px;
-      font-weight: 800;
-      margin: 0 0 4px;
-    }
-
-    .ex-prescription {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.4;
-      word-break: break-word;
-    }
-
-    .badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 7px;
-    }
-
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
     .badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
+      font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
     }
+    .badge-tech { background: rgba(59, 130, 246, 0.15); border-color: rgba(59, 130, 246, 0.4); color: #93c5fd; }
+    .badge-lift { background: rgba(229, 169, 60, 0.15); border-color: rgba(229, 169, 60, 0.45); color: var(--accent); }
 
-    .badge-tech {
-      background: rgba(59, 130, 246, 0.15);
-      border-color: rgba(59, 130, 246, 0.4);
-      color: #93c5fd;
+    .ex-meta-inputs {
+      display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px;
     }
-
-    .badge-lift {
-      background: rgba(229, 169, 60, 0.15);
-      border-color: rgba(229, 169, 60, 0.45);
-      color: var(--accent);
+    .rack-row {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 9px; padding: 6px 10px;
     }
-
-    .sets-table {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    .rack-row span { font-size: 12px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+    .rack-row input {
+      background: transparent; border: none; color: var(--text); font-size: 13px;
+      font-weight: 700; padding: 2px 4px; width: 100%;
     }
+    .rack-row input:focus { outline: none; }
+    .note-input {
+      width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text);
+      border-radius: 9px; padding: 8px 10px; font-size: 13px; font-family: inherit;
+    }
+    .note-input:focus { outline: none; border-color: var(--accent); }
 
+    .sets-table { display: flex; flex-direction: column; gap: 8px; }
     .set-row {
-      display: grid;
-      grid-template-columns: 34px 1fr 1fr 44px;
-      gap: 8px;
-      align-items: center;
-      background: var(--surface-2);
-      padding: 8px;
-      border-radius: 10px;
-      border: 1px solid transparent;
+      display: grid; grid-template-columns: 24px 1.15fr 0.95fr 0.75fr 38px;
+      gap: 6px; align-items: center; background: var(--surface-2);
+      padding: 8px 6px; border-radius: 10px; border: 1px solid transparent;
       transition: background 0.15s, border-color 0.15s;
     }
-
-    .set-row.completed {
-      background: rgba(34, 197, 94, 0.13);
-      border-color: rgba(34, 197, 94, 0.4);
-    }
-
-    .set-num {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--muted);
-      text-align: center;
-    }
-
-    .set-input-wrap {
-      display: flex;
-      flex-direction: column;
-    }
-
+    .set-row.completed { background: rgba(34, 197, 94, 0.13); border-color: rgba(34, 197, 94, 0.4); }
+    .set-num { font-size: 11px; font-weight: 800; color: var(--muted); text-align: center; }
+    .set-input-wrap { display: flex; flex-direction: column; min-width: 0; }
     .set-input-wrap label {
-      font-size: 10px;
-      color: var(--muted);
-      margin-bottom: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-size: 9px; color: var(--muted); margin-bottom: 2px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-
     .set-input {
-      width: 100%;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 8px;
-      padding: 8px 6px;
-      font-size: 15px;
-      font-weight: 700;
-      text-align: center;
+      width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text);
+      border-radius: 8px; padding: 8px 4px; font-size: 14px; font-weight: 700; text-align: center;
     }
-
-    .set-input:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
+    .set-input:focus { outline: none; border-color: var(--accent); }
     .check-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--muted);
-      font-size: 18px;
-      font-weight: 900;
-      cursor: pointer;
+      width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--muted); font-size: 17px; font-weight: 900; cursor: pointer;
+    }
+    .set-row.completed .check-btn { background: var(--green); border-color: var(--green); color: #06210f; }
+
+    .add-set-btn {
+      margin-top: 8px; width: 100%; padding: 9px; font-size: 13px;
+      border-style: dashed; background: transparent; color: var(--accent); border-color: rgba(229,169,60,0.45);
     }
 
-    .set-row.completed .check-btn {
-      background: var(--green);
-      border-color: var(--green);
-      color: #06210f;
-    }
-
-    .field {
-      margin-bottom: 12px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 5px;
-      color: var(--muted);
-    }
-
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; color: var(--muted); }
     input[type="text"], input[type="number"], textarea, select {
-      width: 100%;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 11px 12px;
-      font-size: 15px;
-      font-family: inherit;
+      width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text);
+      border-radius: 10px; padding: 11px 12px; font-size: 15px; font-family: inherit;
     }
+    textarea { min-height: 170px; resize: vertical; font-size: 13px; line-height: 1.4; }
 
-    textarea {
-      min-height: 170px;
-      resize: vertical;
-      font-size: 13px;
-      line-height: 1.4;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .stat-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 8px;
-      text-align: center;
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px 8px; text-align: center;
     }
-
     .stat-box small { display: block; color: var(--muted); font-size: 11px; }
     .stat-box strong { display: block; font-size: 20px; color: var(--accent); margin-top: 4px; }
 
-    .program-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px;
-      border-radius: 12px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      margin-bottom: 8px;
+    /* CALCOLATORE 1RM STIMATO */
+    .stepper-row {
+      display: flex; align-items: center; justify-content: center; gap: 14px; margin: 8px 0 16px;
+    }
+    .stepper-btn {
+      width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--blue); font-size: 24px; font-weight: 700;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .stepper-btn:active { transform: scale(0.94); }
+    .stepper-input {
+      width: 110px !important; text-align: center; font-size: 26px !important; font-weight: 800;
+      background: transparent !important; border: none !important; border-bottom: 2px solid var(--border) !important;
+      border-radius: 0 !important; padding: 4px !important;
+    }
+    .est-results {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; text-align: center;
+    }
+    .est-results strong { display: block; font-size: 26px; color: var(--accent); }
+    .est-results span { font-size: 12px; color: var(--muted); }
+
+    /* MODALI (PLATE CALCULATOR & WARMUP) */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 200; background: rgba(0, 0, 0, 0.72);
+      display: none; align-items: flex-end; justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto;
+      background: var(--surface); border-top: 1px solid var(--border);
+      border-radius: 20px 20px 0 0; padding: 18px 16px calc(20px + env(safe-area-inset-bottom));
+      animation: slideUp 0.2s ease-out;
+    }
+    @keyframes slideUp { from { transform: translateY(40px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .modal-handle {
+      width: 42px; height: 4px; border-radius: 99px; background: var(--border); margin: 0 auto 12px;
+    }
+    .modal-header {
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;
+    }
+    .modal-header h3 { margin: 0; font-size: 18px; }
+
+    /* BARBELL VISUAL */
+    .barbell-stage {
+      background: #111419; border: 1px solid var(--border); border-radius: 14px;
+      padding: 22px 12px; margin: 12px 0; display: flex; align-items: center; overflow-x: auto;
+      min-height: 150px;
+    }
+    .bar-shaft {
+      height: 16px; min-width: 78px; background: #4b5563; border-radius: 3px 0 0 3px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 800; color: #fff; flex-shrink: 0;
+    }
+    .bar-collar {
+      width: 10px; height: 34px; background: #6b7280; border-radius: 2px; flex-shrink: 0;
+    }
+    .bar-plates {
+      display: flex; align-items: center; gap: 3px; padding: 0 3px;
+    }
+    .plate-vis {
+      width: 24px; border-radius: 4px; display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 800; writing-mode: vertical-rl; text-orientation: mixed;
+      flex-shrink: 0; border: 1px solid rgba(0,0,0,0.35);
+    }
+    .bar-end {
+      height: 14px; width: 22px; background: #4b5563; border-radius: 0 3px 3px 0; flex-shrink: 0;
     }
 
-    .program-item.active {
-      border-color: var(--accent);
-      background: rgba(229, 169, 60, 0.1);
+    .plate-toggles {
+      display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 10px 0 14px;
     }
+    .plate-circle {
+      width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--border);
+      background: var(--surface-2); color: var(--muted); font-size: 13px; font-weight: 800;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .plate-circle.active {
+      background: var(--blue); border-color: #60a5fa; color: #fff;
+    }
+
+    .warmup-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; margin-bottom: 8px;
+    }
+
+    .program-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px; border-radius: 12px; background: var(--surface-2);
+      border: 1px solid var(--border); margin-bottom: 8px;
+    }
+    .program-item.active { border-color: var(--accent); background: rgba(229, 169, 60, 0.1); }
 
     .history-item {
-      padding: 12px;
-      border-radius: 12px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      margin-bottom: 10px;
-    }
-
-    .history-item summary {
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .history-detail {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.5;
+      padding: 12px; border-radius: 12px; background: var(--surface-2);
+      border: 1px solid var(--border); margin-bottom: 10px;
     }
 
     .switch-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 6px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; font-size: 13px; color: var(--muted); margin-top: 6px;
     }
 
     .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 60;
-      background: rgba(14, 16, 19, 0.96);
-      backdrop-filter: blur(10px);
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
+      background: rgba(14, 16, 19, 0.96); backdrop-filter: blur(10px);
       border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      display: grid; grid-template-columns: repeat(4, 1fr);
       padding-bottom: env(safe-area-inset-bottom);
     }
-
     .nav-btn {
-      background: none;
-      border: none;
-      color: var(--muted);
-      padding: 10px 4px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
+      background: none; border: none; color: var(--muted); padding: 10px 4px;
+      font-size: 11px; font-weight: 700; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
     }
-
     .nav-btn span.ico { font-size: 19px; line-height: 1; }
     .nav-btn.active { color: var(--accent); }
 
     .toast {
-      position: fixed;
-      left: 50%;
-      bottom: calc(86px + env(safe-area-inset-bottom));
+      position: fixed; left: 50%; bottom: calc(86px + env(safe-area-inset-bottom));
       transform: translateX(-50%) translateY(20px);
-      background: #1f2937;
-      color: #fff;
-      border: 1px solid var(--accent);
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.25s;
-      z-index: 100;
-      max-width: 92vw;
-      text-align: center;
+      background: #1f2937; color: #fff; border: 1px solid var(--accent);
+      padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      opacity: 0; pointer-events: none; transition: all 0.25s; z-index: 300;
+      max-width: 92vw; text-align: center;
     }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .help-text {
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.45;
-    }
-
-    .legend-box {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .help-text { font-size: 12px; color: var(--muted); line-height: 1.45; }
+    .legend-box { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; color: var(--muted); margin-bottom: 12px; }
   </style>
 </head>
 <body class="locked">
@@ -632,15 +386,8 @@
       <img src="mrpl.jpg" alt="MRPL" onerror="this.style.display='none'" />
       <h2>MRPL</h2>
       <p>Inserisci il PIN per accedere all'app</p>
-      <input
-        type="password"
-        id="pinInput"
-        class="pin-input"
-        inputmode="numeric"
-        autocomplete="off"
-        placeholder="••••"
-        onkeydown="if(event.key==='Enter') verifyPin()"
-      />
+      <input type="password" id="pinInput" class="pin-input" inputmode="numeric" autocomplete="off"
+        placeholder="••••" onkeydown="if(event.key==='Enter') verifyPin()" />
       <button class="btn btn-primary btn-full" onclick="verifyPin()">Sblocca</button>
       <div class="pin-error" id="pinError"></div>
     </div>
@@ -690,7 +437,7 @@
     <section id="view-workout" class="view active">
       <div class="day-tabs" id="dayTabs"></div>
 
-      <div class="week-bar">
+      <div class="week-bar" id="weekBar">
         <button class="btn btn-sm" onclick="changeDayWeek(-1)">◀</button>
         <div class="week-info">
           <strong id="weekTitle">Settimana 1</strong>
@@ -721,7 +468,7 @@
       <div class="card">
         <div class="card-title">Carica una nuova scheda</div>
         <p class="help-text">
-          Carica direttamente uno dei tuoi PDF (formato Marco Ragusi con <strong>G1–G4</strong> e <strong>Progressioni</strong>) oppure incolla il testo qui sotto. L'app riconosce automaticamente esercizi, percentuali, sigle <strong>DS</strong> / <strong>FINC</strong> e settimane.
+          Carica un <strong>PDF</strong> (anche scansionato o fotografato: l'app avvia automaticamente il lettore OCR) oppure incolla il testo qui sotto.
         </p>
 
         <div class="field">
@@ -730,13 +477,13 @@
         </div>
 
         <div class="field">
-          <label for="pdfFileInput">Carica file PDF (opzionale)</label>
+          <label for="pdfFileInput">Carica file PDF (supporta anche scansioni/foto)</label>
           <input type="file" id="pdfFileInput" accept=".pdf,application/pdf" onchange="handlePdfUpload(event)" />
-          <div id="pdfStatus" class="help-text" style="margin-top:6px;"></div>
+          <div id="pdfStatus" class="help-text" style="margin-top:6px;color:var(--accent);"></div>
         </div>
 
         <div class="field">
-          <label for="programTextInput">Testo della scheda (puoi anche modificarlo prima di importare)</label>
+          <label for="programTextInput">Testo della scheda (modificabile prima di importare)</label>
           <textarea id="programTextInput" placeholder="G1&#10;Squat 2x8x55%, 3x6x60%&#10;Panca D3&quot;F1&quot;S3 5x3x60%&#10;...&#10;Progressioni:&#10;Squat:&#10;G1&#10;5x6x65%"></textarea>
         </div>
 
@@ -746,12 +493,12 @@
       </div>
     </section>
 
-    <!-- VISTA 3: MASSIMALI -->
+    <!-- VISTA 3: MASSIMALI & CALCOLATORE 1RM -->
     <section id="view-maxes" class="view">
       <div class="card">
         <div class="card-title">I tuoi Massimali (1RM)</div>
         <p class="help-text">
-          Ogni carico espresso in <strong>%</strong> nelle schede viene calcolato e aggiornato istantaneamente su questi massimali. I dati restano salvati solo sul tuo telefono.
+          Ogni carico espresso in <strong>%</strong> nelle schede viene calcolato automaticamente su questi massimali.
         </p>
 
         <div class="grid-3" style="margin-bottom:14px;">
@@ -796,31 +543,112 @@
         </button>
       </div>
 
+      <!-- CALCOLATORE MASSIMALE STIMATO -->
       <div class="card">
-        <div class="card-title">Backup e sicurezza</div>
-        <p class="help-text">Esporta un file di backup se cambi telefono oppure blocca manualmente l'app con il PIN.</p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn btn-sm" onclick="exportBackup()">Esporta JSON</button>
-          <label class="btn btn-sm" style="margin:0;">
-            Importa JSON
-            <input type="file" accept=".json,application/json" style="display:none;" onchange="importBackup(event)" />
-          </label>
-          <button class="btn btn-sm btn-danger" onclick="lockApp()">🔒 Blocca con PIN</button>
+        <div class="card-title">Calcolatore Massimale Stimato</div>
+        <div style="text-align:center;font-size:13px;color:var(--muted);font-weight:700;">Peso sollevato (kg)</div>
+        <div class="stepper-row">
+          <button class="stepper-btn" onclick="stepEst('weight', -2.5)">−</button>
+          <input type="number" id="estWeight" class="stepper-input" value="140" step="0.5" inputmode="decimal" oninput="update1RMEstimator()" />
+          <button class="stepper-btn" onclick="stepEst('weight', 2.5)">+</button>
+        </div>
+
+        <div style="text-align:center;font-size:13px;color:var(--muted);font-weight:700;">Ripetizioni eseguite</div>
+        <div class="stepper-row">
+          <button class="stepper-btn" onclick="stepEst('reps', -1)">−</button>
+          <input type="number" id="estReps" class="stepper-input" value="4" step="1" min="1" max="20" inputmode="numeric" oninput="update1RMEstimator()" />
+          <button class="stepper-btn" onclick="stepEst('reps', 1)">+</button>
+        </div>
+
+        <div class="est-results">
+          <div>
+            <strong id="est1RM">157 kg</strong>
+            <span>1 ripetizione massima</span>
+          </div>
+          <div>
+            <strong id="est5RM">136 kg</strong>
+            <span>5 ripetizioni massime</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- VISTA 4: STORICO -->
+    <!-- VISTA 4: STORICO MASSIMALI -->
     <section id="view-history" class="view">
       <div class="card">
         <div class="card-title">
-          <span>Allenamenti completati</span>
-          <button class="btn btn-sm btn-danger" onclick="clearHistory()">Svuota</button>
+          <span>Storico Massimali Provati</span>
+          <button class="btn btn-sm btn-danger" onclick="clearMaxHistory()">Svuota</button>
         </div>
+        <p class="help-text" style="margin-bottom:12px;">
+          Qui vengono salvati automaticamente i massimali provati dalla scheda <strong>Test Massimali</strong> con la relativa data.
+        </p>
         <div id="historyList"></div>
       </div>
     </section>
   </main>
+
+  <!-- MODALE CALCOLATORE DISCHI -->
+  <div class="modal-backdrop" id="plateModal" onclick="if(event.target===this) closeModal('plateModal')">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <h3>🏋️ Caricamento Bilanciere</h3>
+        <button class="btn btn-sm" onclick="closeModal('plateModal')">✕</button>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+        <div class="field" style="margin:0;">
+          <label>Peso target (kg)</label>
+          <input type="number" id="plateTargetInput" step="0.5" inputmode="decimal" oninput="renderPlateCalculator()" />
+        </div>
+        <div class="field" style="margin:0;">
+          <label>Bilanciere</label>
+          <select id="plateBarSelect" onchange="savePlatePrefs(); renderPlateCalculator()">
+            <option value="20">20 kg (Olimpico)</option>
+            <option value="15">15 kg (Donna/Tecnico)</option>
+            <option value="12">12 kg (EZ)</option>
+            <option value="10">10 kg (Corto)</option>
+            <option value="0">0 kg (Solo dischi)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="barbell-stage">
+        <div class="bar-shaft" id="barShaftLabel">20 kg</div>
+        <div class="bar-collar"></div>
+        <div class="bar-plates" id="barPlatesContainer"></div>
+        <div class="bar-end"></div>
+      </div>
+
+      <div id="plateSummaryText" style="text-align:center;font-size:13px;font-weight:700;margin-bottom:14px;color:var(--accent);"></div>
+
+      <div style="font-size:12px;font-weight:700;color:var(--muted);text-align:center;">Dischi disponibili (tocca per attivare/disattivare)</div>
+      <div class="plate-toggles" id="plateToggles"></div>
+    </div>
+  </div>
+
+  <!-- MODALE RISCALDAMENTO -->
+  <div class="modal-backdrop" id="warmupModal" onclick="if(event.target===this) closeModal('warmupModal')">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <h3>🔥 Rampa di Riscaldamento</h3>
+        <button class="btn btn-sm" onclick="closeModal('warmupModal')">✕</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+        <div class="field" style="margin:0;">
+          <label>Peso target (kg)</label>
+          <input type="number" id="warmupWeightInput" step="0.5" inputmode="decimal" oninput="renderWarmupRamp()" />
+        </div>
+        <div class="field" style="margin:0;">
+          <label>Ripetizioni target</label>
+          <input type="number" id="warmupRepsInput" step="1" min="1" inputmode="numeric" oninput="renderWarmupRamp()" />
+        </div>
+      </div>
+      <div id="warmupList"></div>
+    </div>
+  </div>
 
   <nav class="bottom-nav">
     <button class="nav-btn active" data-view="workout" onclick="switchView('workout')">
@@ -843,10 +671,22 @@
     // =========================================================
     // CAMBIA QUI IL TUO PIN DI ACCESSO (lascia le virgolette)
     // =========================================================
-    const ACCESS_PIN = "0698";
+    const ACCESS_PIN = "2026";
 
     const PIN_STORAGE_KEY = "mrpl_unlocked_pin_v1";
-    const STORAGE_KEY = "mrpl_app_state_v1";
+    const STORAGE_KEY = "mrpl_app_state_v2";
+    const ALL_PLATES = [25, 20, 15, 10, 5, 2.5, 1.25, 0.5];
+
+    const PLATE_STYLES = {
+      25:   { bg: "#dc2626", fg: "#fff", h: 112 },
+      20:   { bg: "#2563eb", fg: "#fff", h: 108 },
+      15:   { bg: "#eab308", fg: "#111", h: 98 },
+      10:   { bg: "#16a34a", fg: "#fff", h: 86 },
+      5:    { bg: "#e5e7eb", fg: "#111", h: 72 },
+      2.5:  { bg: "#374151", fg: "#fff", h: 60 },
+      1.25: { bg: "#9ca3af", fg: "#111", h: 50 },
+      0.5:  { bg: "#64748b", fg: "#fff", h: 44 }
+    };
 
     function checkPinLock() {
       const savedPin = localStorage.getItem(PIN_STORAGE_KEY);
@@ -875,11 +715,6 @@
         input.value = "";
         input.focus();
       }
-    }
-
-    function lockApp() {
-      localStorage.removeItem(PIN_STORAGE_KEY);
-      checkPinLock();
     }
 
     const STARTER_PROGRAM_TEXT = `Programmazione Marco Ragusi — Scheda 2
@@ -947,9 +782,27 @@ Finc1"+Salita 5"
 3x2x70%, 2x2x75%, normale 2x80%
 2x2x75%, 2x2x80%, normale 2x85%`;
 
+    function createTestMaxProgram() {
+      return {
+        id: "prog_test_massimali",
+        name: "Test Massimali",
+        isMaxTest: true,
+        createdAt: new Date().toISOString(),
+        totalWeeks: 1,
+        dayWeeks: { G1: 1, G2: 1, G3: 1, G4: 1 },
+        days: {
+          G1: [
+            { id: "tm_squat", raw: "Squat 3x1x90%", name: "Squat", prescription: "1x90%, 1x95%, 1x100% (aggiungi serie se sali)", lift: "squat", weeks: ["1x90%, 1x95%, 1x100%"] },
+            { id: "tm_panca", raw: "Panca 3x1x90%", name: "Panca", prescription: "1x90%, 1x95%, 1x100% (aggiungi serie se sali)", lift: "panca", weeks: ["1x90%, 1x95%, 1x100%"] },
+            { id: "tm_stacco", raw: "Stacco 3x1x90%", name: "Stacco", prescription: "1x90%, 1x95%, 1x100% (aggiungi serie se sali)", lift: "stacco", weeks: ["1x90%, 1x95%, 1x100%"] }
+          ],
+          G2: [], G3: [], G4: []
+        }
+      };
+    }
+
     let state = null;
     let audioCtx = null;
-
     let timerInterval = null;
     let timerEndTime = null;
     let timerRemainingSec = 180;
@@ -985,50 +838,37 @@ Finc1"+Salita 5"
     function parseProgramText(name, rawText) {
       const cleaned = cleanRawText(rawText);
       const lines = cleaned.split("\n").map(l => l.trim()).filter(Boolean);
-
       const progIdx = lines.findIndex(l => /^progressioni\s*:?$/i.test(l));
       const baseLines = progIdx === -1 ? lines : lines.slice(0, progIdx);
       const progLines = progIdx === -1 ? [] : lines.slice(progIdx + 1);
 
       const days = { G1: [], G2: [], G3: [], G4: [] };
       let currentDay = null;
-
       const contPattern = /^(\(|normale|poi\b|board\b|solo\b|scalo\b|\+|-|\d|d\d|ds\d|f\d|finc|salita|pesant|legger|medio|ultime|cedimento|a\s+salire|bil\b)/i;
 
       for (const line of baseLines) {
         if (/^(programmazione|durata)/i.test(line)) continue;
         const dayMatch = line.match(/^G\s*([1-4])\b\s*:?$/i);
-        if (dayMatch) {
-          currentDay = "G" + dayMatch[1];
-          continue;
-        }
+        if (dayMatch) { currentDay = "G" + dayMatch[1]; continue; }
         if (!currentDay) continue;
 
         const targetArr = days[currentDay];
         const prev = targetArr[targetArr.length - 1];
         const startsLower = /^[a-z]/.test(line);
         const isContinuation = prev && (
-          startsLower ||
-          contPattern.test(line) ||
-          /[,(]$/.test(prev.raw) ||
+          startsLower || contPattern.test(line) || /[,(]$/.test(prev.raw) ||
           (prev.raw.split("(").length > prev.raw.split(")").length)
         );
 
         if (isContinuation) {
           prev.raw = (prev.raw + " " + line).replace(/\s+/g, " ").trim();
           const m = splitExerciseNameAndPrescription(prev.raw);
-          prev.name = m.name;
-          prev.prescription = m.prescription;
-          prev.lift = detectLift(prev.raw);
+          prev.name = m.name; prev.prescription = m.prescription; prev.lift = detectLift(prev.raw);
         } else {
           const m = splitExerciseNameAndPrescription(line);
           targetArr.push({
             id: "ex_" + currentDay + "_" + targetArr.length + "_" + Math.random().toString(36).slice(2, 6),
-            raw: line,
-            name: m.name,
-            prescription: m.prescription,
-            lift: detectLift(line),
-            weeks: [m.prescription]
+            raw: line, name: m.name, prescription: m.prescription, lift: detectLift(line), weeks: [m.prescription]
           });
         }
       }
@@ -1038,32 +878,17 @@ Finc1"+Salita 5"
         panca: { G1: [], G2: [], G3: [], G4: [] },
         stacco: { G1: [], G2: [], G3: [], G4: [] }
       };
-
-      let curLift = null;
-      let curDay = null;
-      let variantPrefix = "";
+      let curLift = null, curDay = null, variantPrefix = "";
 
       for (const line of progLines) {
         const liftMatch = line.match(/^(squat|panca|stacco)\s*:?$/i);
-        if (liftMatch) {
-          curLift = liftMatch[1].toLowerCase();
-          curDay = null;
-          variantPrefix = "";
-          continue;
-        }
+        if (liftMatch) { curLift = liftMatch[1].toLowerCase(); curDay = null; variantPrefix = ""; continue; }
         const dayMatch = line.match(/^G\s*([1-4])\s*:?$/i);
-        if (dayMatch && curLift) {
-          curDay = "G" + dayMatch[1];
-          variantPrefix = "";
-          continue;
-        }
+        if (dayMatch && curLift) { curDay = "G" + dayMatch[1]; variantPrefix = ""; continue; }
         if (!curLift || !curDay) continue;
 
         const hasWorkload = /(\d+\s*x\s*\d+|\d+\s*@\s*\d+|\d+\s*%|\d+\s*-\s*\d+)/i.test(line);
-        if (!hasWorkload) {
-          variantPrefix = line;
-          continue;
-        }
+        if (!hasWorkload) { variantPrefix = line; continue; }
 
         const list = progressions[curLift][curDay];
         const prev = list[list.length - 1];
@@ -1076,8 +901,7 @@ Finc1"+Salita 5"
           list[list.length - 1] = (prev + " " + line).replace(/\s+/g, " ").trim();
         } else {
           const fullLine = variantPrefix && !line.toLowerCase().includes(variantPrefix.toLowerCase().slice(0, 5))
-            ? variantPrefix + " " + line
-            : line;
+            ? variantPrefix + " " + line : line;
           list.push(fullLine);
         }
       }
@@ -1108,9 +932,7 @@ Finc1"+Salita 5"
       };
     }
 
-    function normalizeCompact(s) {
-      return (s || "").toLowerCase().replace(/[^a-z0-9%@]/g, "");
-    }
+    function normalizeCompact(s) { return (s || "").toLowerCase().replace(/[^a-z0-9%@]/g, ""); }
 
     function splitExerciseNameAndPrescription(line) {
       const lift = detectLift(line);
@@ -1120,12 +942,7 @@ Finc1"+Salita 5"
         return { name: cap, prescription: (m && m[2]) ? m[2].trim() : line };
       }
       const idx = line.search(/\b(\d+\s*x\s*\d+|\d+-\d+|\d+@\d+|\d+%)/i);
-      if (idx > 2) {
-        return {
-          name: line.slice(0, idx).trim(),
-          prescription: line.slice(idx).trim()
-        };
-      }
+      if (idx > 2) return { name: line.slice(0, idx).trim(), prescription: line.slice(idx).trim() };
       return { name: line, prescription: "" };
     }
 
@@ -1152,217 +969,176 @@ Finc1"+Salita 5"
         const m = text.match(/board\s*\d*\s*cm/i);
         badges.push(m[0]);
       }
-      if (/no\s*fasce/i.test(low)) {
-        badges.push("No fasce");
-      }
+      if (/no\s*fasce/i.test(low)) badges.push("No fasce");
       return badges;
     }
 
     function expandPrescriptionToSets(prescription, lift) {
       const sets = [];
       const text = (prescription || "").trim();
-      if (!text) return [{ reps: "", kg: "", hint: "Serie libera" }];
+      if (!text) return [{ reps: "", kg: "", rpe: "", hint: "Serie libera" }];
 
       const chunks = text.split(",").map(c => c.trim()).filter(Boolean);
-
       for (const chunk of chunks) {
         let matched = false;
-
         const backoff = chunk.match(/-\s*(\d+(?:[.,]\d+)?)\s*%\s*(\d+)\s*x\s*(\d+)/i);
         if (backoff) {
-          const drop = backoff[1];
-          const sCount = parseInt(backoff[2], 10);
-          const reps = backoff[3];
-          for (let i = 0; i < sCount; i++) {
-            sets.push({ reps, kg: "", hint: `-${drop}% dal top set` });
-          }
+          for (let i = 0; i < parseInt(backoff[2], 10); i++)
+            sets.push({ reps: backoff[3], kg: "", rpe: "", hint: `-${backoff[1]}%` });
           matched = true;
         }
-
         if (!matched) {
           const rpe = chunk.match(/(\d+)\s*@\s*(\d+(?:[.,]\d+)?)(?:\s*\(\s*max\s*(\d+(?:[.,]\d+)?)\s*(%|kg)?\s*\))?/i);
           if (rpe) {
-            const reps = rpe[1];
-            const rpeVal = rpe[2];
             const maxNum = rpe[3] ? parseFloat(rpe[3].replace(",", ".")) : null;
             const unit = rpe[4] || (maxNum && maxNum <= 105 ? "%" : "kg");
-            let kg = "";
-            let hint = `RPE ${rpeVal}`;
+            let kg = "", hint = `RPE ${rpe[2]}`;
             if (maxNum) {
-              if (unit === "%") {
-                kg = calcKg(maxNum, lift);
-                hint = `RPE ${rpeVal} • max ${maxNum}%`;
-              } else {
-                kg = String(maxNum);
-                hint = `RPE ${rpeVal} • max ${maxNum} kg`;
-              }
+              kg = unit === "%" ? calcKg(maxNum, lift) : String(maxNum);
+              hint = unit === "%" ? `max ${maxNum}%` : `max ${maxNum}kg`;
             }
-            sets.push({ reps, kg, hint });
+            sets.push({ reps: rpe[1], kg, rpe: rpe[2], hint });
             matched = true;
           }
         }
-
         if (!matched) {
           const sxl = chunk.match(/(\d+)\s*x\s*(\d+(?:\/\d+)?)\s*x\s*(\d+(?:[.,]\d+)?)\s*(%|kg)?/i);
           if (sxl) {
-            const sCount = parseInt(sxl[1], 10);
-            const reps = sxl[2];
             const val = parseFloat(sxl[3].replace(",", "."));
-            const explicitUnit = sxl[4];
-            const isPct = explicitUnit === "%" || (!explicitUnit && lift && val <= 105 && !/kg/i.test(chunk));
+            const isPct = sxl[4] === "%" || (!sxl[4] && lift && val <= 105 && !/kg/i.test(chunk));
             const kg = isPct ? calcKg(val, lift) : String(val);
-            const hint = isPct ? `${val}%` : `${val} kg`;
-            for (let i = 0; i < sCount; i++) {
-              sets.push({ reps, kg, hint });
-            }
+            for (let i = 0; i < parseInt(sxl[1], 10); i++)
+              sets.push({ reps: sxl[2], kg, rpe: "", hint: isPct ? `${val}%` : `${val}kg` });
             matched = true;
           }
         }
-
         if (!matched) {
           const ladder = chunk.match(/(\d+(?:[.,]\d+)?)\s*%\s*(\d+(?:-\d+)+)/i);
           if (ladder) {
             const pct = parseFloat(ladder[1].replace(",", "."));
             const kg = calcKg(pct, lift);
-            const repArr = ladder[2].split("-");
-            for (const r of repArr) {
-              sets.push({ reps: r, kg, hint: `${pct}%` });
-            }
+            for (const r of ladder[2].split("-")) sets.push({ reps: r, kg, rpe: "", hint: `${pct}%` });
             matched = true;
           }
         }
-
         if (!matched) {
           const amrap = chunk.match(/(\d+(?:[.,]\d+)?)\s*%\s*amrap/i);
           if (amrap) {
             const pct = parseFloat(amrap[1].replace(",", "."));
-            sets.push({ reps: "AMRAP", kg: calcKg(pct, lift), hint: `${pct}% AMRAP` });
+            sets.push({ reps: "AMRAP", kg: calcKg(pct, lift), rpe: "", hint: `${pct}%` });
             matched = true;
           }
         }
-
         if (!matched) {
           const rxl = chunk.match(/\+?\s*(\d+(?:\/\d+)?)\s*x\s*(\d+(?:[.,]\d+)?)\s*(%|kg)/i);
           if (rxl) {
-            const reps = rxl[1];
             const val = parseFloat(rxl[2].replace(",", "."));
             const isPct = rxl[3] === "%";
-            const kg = isPct ? calcKg(val, lift) : String(val);
-            sets.push({ reps, kg, hint: isPct ? `${val}%` : `${val} kg` });
+            sets.push({ reps: rxl[1], kg: isPct ? calcKg(val, lift) : String(val), rpe: "", hint: isPct ? `${val}%` : `${val}kg` });
             matched = true;
           }
         }
-
         if (!matched) {
           const pyr = chunk.match(/\b(\d+(?:-\d+){1,6})\b/);
           if (pyr) {
-            const repArr = pyr[1].split("-");
-            for (const r of repArr) {
-              sets.push({ reps: r, kg: "", hint: "Carico" });
-            }
+            for (const r of pyr[1].split("-")) sets.push({ reps: r, kg: "", rpe: "", hint: "Carico" });
             matched = true;
           }
         }
-
         if (!matched) {
           const sxr = chunk.match(/\b(\d+)\s*x\s*(\d+(?:\/\d+)?)\b/i);
           if (sxr) {
-            const sCount = parseInt(sxr[1], 10);
-            const reps = sxr[2];
-            for (let i = 0; i < sCount; i++) {
-              sets.push({ reps, kg: "", hint: "Carico" });
-            }
+            for (let i = 0; i < parseInt(sxr[1], 10); i++) sets.push({ reps: sxr[2], kg: "", rpe: "", hint: "Carico" });
             matched = true;
           }
         }
-
         if (!matched) {
           const maxOnly = chunk.match(/(\d+)\s*\(\s*max\s*(\d+(?:[.,]\d+)?)\s*(%|kg)?\s*\)/i);
           if (maxOnly) {
-            const reps = maxOnly[1];
             const val = parseFloat(maxOnly[2].replace(",", "."));
             const isPct = maxOnly[3] !== "kg";
-            sets.push({
-              reps,
-              kg: isPct ? calcKg(val, lift) : String(val),
-              hint: isPct ? `max ${val}%` : `max ${val} kg`
-            });
+            sets.push({ reps: maxOnly[1], kg: isPct ? calcKg(val, lift) : String(val), rpe: "", hint: isPct ? `max ${val}%` : `max ${val}kg` });
             matched = true;
           }
         }
-
-        if (!matched && chunk.length > 1) {
-          sets.push({ reps: "", kg: "", hint: chunk.slice(0, 24) });
-        }
+        if (!matched && chunk.length > 1) sets.push({ reps: "", kg: "", rpe: "", hint: chunk.slice(0, 18) });
       }
-
-      return sets.length ? sets : [{ reps: "", kg: "", hint: "Serie" }];
+      return sets.length ? sets : [{ reps: "", kg: "", rpe: "", hint: "Serie" }];
     }
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("mrpl_app_state_v1");
         if (raw) {
           state = JSON.parse(raw);
+          if (!state.rackHeights) state.rackHeights = { squat: "", panca: "" };
+          if (!state.exerciseNotes) state.exerciseNotes = {};
+          if (!state.extraSets) state.extraSets = {};
+          if (!state.maxHistory) state.maxHistory = [];
+          if (!state.platePrefs) state.platePrefs = { bar: 20, available: [25, 20, 15, 10, 5, 2.5, 1.25, 0.5] };
+          if (!state.programs.some(p => p.id === "prog_test_massimali")) {
+            state.programs.push(createTestMaxProgram());
+          }
+          saveState();
           return;
         }
       } catch (e) {}
 
       const starter = parseProgramText("Scheda 2 — Marco Ragusi (Esempio)", STARTER_PROGRAM_TEXT);
+      const testMax = createTestMaxProgram();
       state = {
         maxes: { squat: 160, panca: 100, stacco: 185 },
         roundStep: 2.5,
         activeProgramId: starter.id,
         activeDay: "G1",
-        programs: [starter],
+        programs: [starter, testMax],
         sessionDrafts: {},
-        history: [],
+        extraSets: {},
+        rackHeights: { squat: "", panca: "" },
+        exerciseNotes: {},
+        maxHistory: [],
+        platePrefs: { bar: 20, available: [25, 20, 15, 10, 5, 2.5, 1.25, 0.5] },
         timerDefaultSec: 180,
         timerAutoStart: true
       };
       saveState();
     }
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
-
-    function getActiveProgram() {
-      return state.programs.find(p => p.id === state.activeProgramId) || state.programs[0];
-    }
-
-    function getDraftKey(progId, day, week) {
-      return `${progId}__${day}__W${week}`;
-    }
+    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    function getActiveProgram() { return state.programs.find(p => p.id === state.activeProgramId) || state.programs[0]; }
+    function getDraftKey(progId, day, week) { return `${progId}__${day}__W${week}`; }
 
     function switchView(viewName) {
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
       document.getElementById("view-" + viewName).classList.add("active");
-      document.querySelectorAll(".nav-btn").forEach(b => {
-        b.classList.toggle("active", b.dataset.view === viewName);
-      });
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === viewName));
       if (viewName === "workout") renderWorkout();
       if (viewName === "programs") renderPrograms();
-      if (viewName === "maxes") renderMaxes();
+      if (viewName === "maxes") { renderMaxes(); update1RMEstimator(); }
       if (viewName === "history") renderHistory();
     }
 
     function renderWorkout() {
       const prog = getActiveProgram();
       if (!prog) return;
-
       document.getElementById("headerSubtitle").textContent = prog.name;
 
       const tabsEl = document.getElementById("dayTabs");
-      tabsEl.innerHTML = ["G1", "G2", "G3", "G4"].map(d => {
-        const w = prog.dayWeeks[d] || 1;
-        const active = state.activeDay === d ? "active" : "";
-        return `
-          <div class="day-tab ${active}" onclick="selectDay('${d}')">
-            <strong>${d}</strong>
-            <small>Sett. ${w}/${prog.totalWeeks}</small>
-          </div>`;
-      }).join("");
+      const weekBar = document.getElementById("weekBar");
+
+      if (prog.isMaxTest) {
+        state.activeDay = "G1";
+        tabsEl.style.display = "none";
+        weekBar.style.display = "none";
+      } else {
+        tabsEl.style.display = "grid";
+        weekBar.style.display = "flex";
+        tabsEl.innerHTML = ["G1", "G2", "G3", "G4"].map(d => {
+          const w = prog.dayWeeks[d] || 1;
+          const active = state.activeDay === d ? "active" : "";
+          return `<div class="day-tab ${active}" onclick="selectDay('${d}')"><strong>${d}</strong><small>Sett. ${w}/${prog.totalWeeks}</small></div>`;
+        }).join("");
+      }
 
       const day = state.activeDay;
       const curWeek = prog.dayWeeks[day] || 1;
@@ -1370,7 +1146,9 @@ Finc1"+Salita 5"
       document.getElementById("programLabel").textContent = prog.name;
 
       const finishBtn = document.getElementById("finishDayBtn");
-      if (curWeek < prog.totalWeeks) {
+      if (prog.isMaxTest) {
+        finishBtn.textContent = "🏆 Salva Massimali Provati nello Storico";
+      } else if (curWeek < prog.totalWeeks) {
         finishBtn.textContent = `✓ Completa ${day} e passa a Settimana ${curWeek + 1}`;
       } else {
         finishBtn.textContent = `✓ Completa ${day} (Ultima settimana del blocco)`;
@@ -1379,26 +1157,45 @@ Finc1"+Salita 5"
       const exercises = prog.days[day] || [];
       const draftKey = getDraftKey(prog.id, day, curWeek);
       if (!state.sessionDrafts[draftKey]) state.sessionDrafts[draftKey] = {};
+      if (!state.extraSets[draftKey]) state.extraSets[draftKey] = {};
       const draft = state.sessionDrafts[draftKey];
 
       const container = document.getElementById("exercisesContainer");
       if (!exercises.length) {
-        container.innerHTML = `<div class="card"><p class="help-text">Nessun esercizio trovato per ${day}. Vai su <strong>Schede</strong> per importare la tua programmazione.</p></div>`;
+        container.innerHTML = `<div class="card"><p class="help-text">Nessun esercizio trovato per ${day}.</p></div>`;
         return;
       }
 
       container.innerHTML = exercises.map((ex, exIdx) => {
         const weekPresc = ex.weeks[curWeek - 1] || ex.weeks[ex.weeks.length - 1] || ex.prescription;
-        const fullTextForBadges = ex.raw + " " + weekPresc;
-        const techBadges = extractTechBadges(fullTextForBadges);
-        const generatedSets = expandPrescriptionToSets(weekPresc, ex.lift);
+        const techBadges = extractTechBadges(ex.raw + " " + weekPresc);
+        const baseSets = expandPrescriptionToSets(weekPresc, ex.lift);
+        const extraCount = state.extraSets[draftKey][ex.id] || 0;
+        const generatedSets = [...baseSets];
+        for (let i = 0; i < extraCount; i++) {
+          generatedSets.push({ reps: prog.isMaxTest ? "1" : "", kg: "", rpe: "", hint: "Extra" });
+        }
 
         if (!draft[ex.id]) draft[ex.id] = {};
+
+        // Trova peso e reps di riferimento per riscaldamento e dischi
+        let refWeight = 0, refReps = 5;
+        generatedSets.forEach((s, idx) => {
+          const saved = draft[ex.id][idx] || {};
+          const w = parseFloat(saved.kg !== undefined ? saved.kg : s.kg) || 0;
+          const r = parseInt(saved.reps !== undefined ? saved.reps : s.reps, 10) || 0;
+          if (w > refWeight) { refWeight = w; if (r) refReps = r; }
+        });
+
+        const showRack = ex.lift === "squat" || ex.lift === "panca";
+        const rackVal = showRack ? (state.rackHeights[ex.lift] || "") : "";
+        const noteVal = state.exerciseNotes[ex.id] || "";
 
         const setsHtml = generatedSets.map((s, sIdx) => {
           const saved = draft[ex.id][sIdx] || {};
           const kgVal = saved.kg !== undefined ? saved.kg : s.kg;
           const repsVal = saved.reps !== undefined ? saved.reps : s.reps;
+          const rpeVal = saved.rpe !== undefined ? saved.rpe : (s.rpe || "");
           const done = !!saved.done;
           return `
             <div class="set-row ${done ? "completed" : ""}" id="row_${exIdx}_${sIdx}">
@@ -1406,16 +1203,19 @@ Finc1"+Salita 5"
               <div class="set-input-wrap">
                 <label>KG (${s.hint})</label>
                 <input class="set-input" type="text" inputmode="decimal" value="${escapeHtml(kgVal)}"
-                  placeholder="kg"
-                  onchange="updateSet('${ex.id}', ${sIdx}, 'kg', this.value)" />
+                  placeholder="kg" onchange="updateSet('${ex.id}', ${sIdx}, 'kg', this.value)" />
               </div>
               <div class="set-input-wrap">
-                <label>RIPETIZIONI</label>
+                <label>REPS</label>
                 <input class="set-input" type="text" inputmode="numeric" value="${escapeHtml(repsVal)}"
-                  placeholder="reps"
-                  onchange="updateSet('${ex.id}', ${sIdx}, 'reps', this.value)" />
+                  placeholder="reps" onchange="updateSet('${ex.id}', ${sIdx}, 'reps', this.value)" />
               </div>
-              <button class="check-btn" onclick="toggleSetDone('${ex.id}', ${sIdx}, 'row_${exIdx}_${sIdx}', '${escapeAttr(kgVal)}', '${escapeAttr(repsVal)}')">
+              <div class="set-input-wrap">
+                <label>RPE</label>
+                <input class="set-input" type="text" inputmode="decimal" value="${escapeHtml(rpeVal)}"
+                  placeholder="RPE" onchange="updateSet('${ex.id}', ${sIdx}, 'rpe', this.value)" />
+              </div>
+              <button class="check-btn" onclick="toggleSetDone('${ex.id}', ${sIdx}, 'row_${exIdx}_${sIdx}', '${escapeAttr(kgVal)}', '${escapeAttr(repsVal)}', '${escapeAttr(rpeVal)}')">
                 ${done ? "✓" : "○"}
               </button>
             </div>`;
@@ -1424,42 +1224,60 @@ Finc1"+Salita 5"
         return `
           <div class="ex-card ${ex.lift ? "main-lift" : ""}">
             <div class="ex-header">
-              <div class="ex-name">${escapeHtml(ex.name)}</div>
+              <div class="ex-top-row">
+                <div class="ex-name">${escapeHtml(ex.name)}</div>
+                <div class="ex-tools">
+                  <button class="btn btn-sm btn-blue" onclick="openWarmupModal(${refWeight || 60}, ${refReps || 5})">🔥 Risc.</button>
+                  <button class="btn btn-sm" onclick="openPlateModal(${refWeight || 60})">🏋️ Dischi</button>
+                </div>
+              </div>
               <div class="ex-prescription">${escapeHtml(weekPresc)}</div>
               <div class="badges">
                 ${ex.lift ? `<span class="badge badge-lift">1RM ${ex.lift.toUpperCase()}: ${state.maxes[ex.lift] || 0} kg</span>` : ""}
                 ${techBadges.map(b => `<span class="badge badge-tech">${escapeHtml(b)}</span>`).join("")}
               </div>
             </div>
+
+            <div class="ex-meta-inputs">
+              ${showRack ? `
+                <div class="rack-row">
+                  <span>Altezza Rack:</span>
+                  <input type="text" value="${escapeHtml(rackVal)}" placeholder="Es. buco 11 / J-cup 8"
+                    onchange="updateRackHeight('${ex.lift}', this.value)" />
+                </div>` : ""}
+              <input class="note-input" type="text" value="${escapeHtml(noteVal)}"
+                placeholder="Note / sensazioni esercizio..."
+                onchange="updateExerciseNote('${ex.id}', this.value)" />
+            </div>
+
             <div class="sets-table">${setsHtml}</div>
+            <button class="btn add-set-btn" onclick="addExtraSet('${ex.id}')">+ Aggiungi serie</button>
           </div>`;
       }).join("");
     }
 
     function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+      return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
+    function escapeAttr(str) { return String(str ?? "").replace(/'/g, "\\'"); }
 
-    function escapeAttr(str) {
-      return String(str ?? "").replace(/'/g, "\\'");
-    }
-
-    function selectDay(day) {
-      state.activeDay = day;
-      saveState();
-      renderWorkout();
-    }
-
+    function selectDay(day) { state.activeDay = day; saveState(); renderWorkout(); }
     function changeDayWeek(delta) {
       const prog = getActiveProgram();
       if (!prog) return;
       const cur = prog.dayWeeks[state.activeDay] || 1;
-      const next = Math.min(prog.totalWeeks, Math.max(1, cur + delta));
-      prog.dayWeeks[state.activeDay] = next;
+      prog.dayWeeks[state.activeDay] = Math.min(prog.totalWeeks, Math.max(1, cur + delta));
+      saveState(); renderWorkout();
+    }
+
+    function updateRackHeight(lift, val) { state.rackHeights[lift] = val; saveState(); }
+    function updateExerciseNote(exId, val) { state.exerciseNotes[exId] = val; saveState(); }
+
+    function addExtraSet(exId) {
+      const prog = getActiveProgram();
+      const key = getDraftKey(prog.id, state.activeDay, prog.dayWeeks[state.activeDay] || 1);
+      if (!state.extraSets[key]) state.extraSets[key] = {};
+      state.extraSets[key][exId] = (state.extraSets[key][exId] || 0) + 1;
       saveState();
       renderWorkout();
     }
@@ -1474,13 +1292,13 @@ Finc1"+Salita 5"
       saveState();
     }
 
-    function toggleSetDone(exId, setIdx, rowId, defaultKg, defaultReps) {
+    function toggleSetDone(exId, setIdx, rowId, defaultKg, defaultReps, defaultRpe) {
       unlockAudio();
       const prog = getActiveProgram();
       const key = getDraftKey(prog.id, state.activeDay, prog.dayWeeks[state.activeDay] || 1);
       if (!state.sessionDrafts[key]) state.sessionDrafts[key] = {};
       if (!state.sessionDrafts[key][exId]) state.sessionDrafts[key][exId] = {};
-      const entry = state.sessionDrafts[key][exId][setIdx] || { kg: defaultKg, reps: defaultReps, done: false };
+      const entry = state.sessionDrafts[key][exId][setIdx] || { kg: defaultKg, reps: defaultReps, rpe: defaultRpe, done: false };
       entry.done = !entry.done;
       state.sessionDrafts[key][exId][setIdx] = entry;
       saveState();
@@ -1490,10 +1308,7 @@ Finc1"+Salita 5"
         row.classList.toggle("completed", entry.done);
         row.querySelector(".check-btn").textContent = entry.done ? "✓" : "○";
       }
-
-      if (entry.done && state.timerAutoStart) {
-        startTimer(state.timerDefaultSec || 180);
-      }
+      if (entry.done && state.timerAutoStart) startTimer(state.timerDefaultSec || 180);
     }
 
     function finishWorkoutDay() {
@@ -1503,58 +1318,189 @@ Finc1"+Salita 5"
       const week = prog.dayWeeks[day] || 1;
       const key = getDraftKey(prog.id, day, week);
       const draft = state.sessionDrafts[key] || {};
-      const exercises = prog.days[day] || [];
 
-      const summaryExercises = exercises.map(ex => {
-        const weekPresc = ex.weeks[week - 1] || ex.weeks[ex.weeks.length - 1] || ex.prescription;
-        const baseSets = expandPrescriptionToSets(weekPresc, ex.lift);
-        const logged = baseSets.map((s, idx) => {
-          const d = (draft[ex.id] && draft[ex.id][idx]) || {};
-          return {
-            kg: d.kg !== undefined ? d.kg : s.kg,
-            reps: d.reps !== undefined ? d.reps : s.reps,
-            done: !!d.done
-          };
+      if (prog.isMaxTest) {
+        const tested = { squat: 0, panca: 0, stacco: 0 };
+        for (const ex of prog.days.G1) {
+          const exDraft = draft[ex.id] || {};
+          Object.values(exDraft).forEach(s => {
+            const w = parseFloat(s.kg) || 0;
+            if (s.done && w > tested[ex.lift]) tested[ex.lift] = w;
+          });
+        }
+        if (!tested.squat && !tested.panca && !tested.stacco) {
+          showToast("Spunta (✓) almeno una serie riuscita per salvare i massimali!");
+          return;
+        }
+        state.maxHistory.unshift({
+          id: "mh_" + Date.now(),
+          date: new Date().toLocaleDateString("it-IT", { day: "2-digit", month: "2-digit", year: "numeric" }),
+          squat: tested.squat || null,
+          panca: tested.panca || null,
+          stacco: tested.stacco || null
         });
-        return { name: ex.name, prescription: weekPresc, sets: logged };
-      });
+        if (tested.squat) state.maxes.squat = tested.squat;
+        if (tested.panca) state.maxes.panca = tested.panca;
+        if (tested.stacco) state.maxes.stacco = tested.stacco;
 
-      state.history.unshift({
-        id: "hist_" + Date.now(),
-        date: new Date().toLocaleString("it-IT", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }),
-        programName: prog.name,
-        day,
-        week,
-        exercises: summaryExercises
-      });
+        delete state.sessionDrafts[key];
+        delete state.extraSets[key];
+        saveState();
+        showToast("🏆 Massimali salvati nello Storico e aggiornati!");
+        switchView("history");
+        return;
+      }
 
       delete state.sessionDrafts[key];
+      delete state.extraSets[key];
 
       if (week < prog.totalWeeks) {
         prog.dayWeeks[day] = week + 1;
         showToast(`${day} completato! Caricata Settimana ${week + 1}`);
       } else {
-        showToast(`${day} (Settimana ${week}) salvato nello storico!`);
+        showToast(`${day} (Settimana ${week}) completato!`);
       }
-
       saveState();
       renderWorkout();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    // --- PLATE CALCULATOR ---
+    function openPlateModal(weight) {
+      document.getElementById("plateTargetInput").value = weight || 60;
+      document.getElementById("plateBarSelect").value = String(state.platePrefs.bar ?? 20);
+      renderPlateToggles();
+      renderPlateCalculator();
+      document.getElementById("plateModal").classList.add("open");
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    function renderPlateToggles() {
+      const container = document.getElementById("plateToggles");
+      container.innerHTML = ALL_PLATES.map(p => {
+        const active = state.platePrefs.available.includes(p);
+        return `<button class="plate-circle ${active ? "active" : ""}" onclick="togglePlateAvail(${p})">${p}</button>`;
+      }).join("");
+    }
+
+    function togglePlateAvail(p) {
+      const idx = state.platePrefs.available.indexOf(p);
+      if (idx >= 0) state.platePrefs.available.splice(idx, 1);
+      else state.platePrefs.available.push(p);
+      state.platePrefs.available.sort((a, b) => b - a);
+      saveState();
+      renderPlateToggles();
+      renderPlateCalculator();
+    }
+
+    function savePlatePrefs() {
+      state.platePrefs.bar = parseFloat(document.getElementById("plateBarSelect").value) || 0;
+      saveState();
+    }
+
+    function renderPlateCalculator() {
+      const target = parseFloat(document.getElementById("plateTargetInput").value) || 0;
+      const bar = parseFloat(document.getElementById("plateBarSelect").value) || 0;
+      document.getElementById("barShaftLabel").textContent = bar + " kg";
+
+      let perSide = Math.max(0, (target - bar) / 2);
+      const avail = [...state.platePrefs.available].sort((a, b) => b - a);
+      const chosen = [];
+
+      for (const p of avail) {
+        while (perSide + 0.001 >= p) {
+          chosen.push(p);
+          perSide = Math.round((perSide - p) * 1000) / 1000;
+        }
+      }
+
+      const platesEl = document.getElementById("barPlatesContainer");
+      if (!chosen.length) {
+        platesEl.innerHTML = `<span style="font-size:12px;color:var(--muted);padding:0 10px;">Solo bilanciere</span>`;
+      } else {
+        platesEl.innerHTML = chosen.map(p => {
+          const st = PLATE_STYLES[p] || { bg: "#64748b", fg: "#fff", h: 55 };
+          return `<div class="plate-vis" style="background:${st.bg};color:${st.fg};height:${st.h}px;">${p}</div>`;
+        }).join("");
+      }
+
+      const counts = {};
+      chosen.forEach(p => counts[p] = (counts[p] || 0) + 1);
+      const totalLoaded = bar + chosen.reduce((a, b) => a + b, 0) * 2;
+      const summary = Object.entries(counts).map(([p, c]) => `${c}×${p}kg`).join(" + ");
+      document.getElementById("plateSummaryText").textContent = chosen.length
+        ? `Per lato: ${summary} • Totale: ${totalLoaded} kg`
+        : `Totale: ${bar} kg (nessun disco)`;
+    }
+
+    // --- WARMUP RAMP ---
+    function openWarmupModal(weight, reps) {
+      document.getElementById("warmupWeightInput").value = weight || 100;
+      document.getElementById("warmupRepsInput").value = reps || 5;
+      renderWarmupRamp();
+      document.getElementById("warmupModal").classList.add("open");
+    }
+
+    function roundToStep(val) {
+      const step = Number(state.roundStep) || 2.5;
+      return Math.max(20, Math.round(val / step) * step);
+    }
+
+    function renderWarmupRamp() {
+      const target = parseFloat(document.getElementById("warmupWeightInput").value) || 0;
+      const reps = parseInt(document.getElementById("warmupRepsInput").value, 10) || 5;
+      const list = document.getElementById("warmupList");
+      if (target <= 20) {
+        list.innerHTML = `<p class="help-text">Inserisci un peso target superiore a 20 kg.</p>`;
+        return;
+      }
+
+      const steps = [
+        { label: "Bilanciere vuoto", kg: 20, reps: 10 },
+        { label: "Avvicinamento 50%", kg: roundToStep(target * 0.50), reps: Math.min(8, Math.max(5, reps)) },
+        { label: "Avvicinamento 65%", kg: roundToStep(target * 0.65), reps: Math.min(5, Math.max(3, reps - 1)) },
+        { label: "Avvicinamento 78%", kg: roundToStep(target * 0.78), reps: Math.min(3, Math.max(2, Math.ceil(reps / 2))) },
+        { label: "Attivazione 88%", kg: roundToStep(target * 0.88), reps: reps <= 3 ? 1 : 2 }
+      ];
+
+      // Rimuovi duplicati o pesi >= target
+      const unique = [];
+      const seen = new Set();
+      for (const s of steps) {
+        if (s.kg >= target) continue;
+        if (seen.has(s.kg)) continue;
+        seen.add(s.kg);
+        unique.push(s);
+      }
+      unique.push({ label: "🎯 Serie allenante", kg: target, reps });
+
+      list.innerHTML = unique.map(s => `
+        <div class="warmup-row">
+          <div>
+            <strong>${s.kg} kg × ${s.reps}</strong>
+            <div class="help-text">${s.label}</div>
+          </div>
+          <button class="btn btn-sm" onclick="closeModal('warmupModal'); openPlateModal(${s.kg})">🏋️ Dischi</button>
+        </div>
+      `).join("");
+    }
+
+    // --- PROGRAMS & PDF + OCR IMPORT ---
     function renderPrograms() {
       const listEl = document.getElementById("programsList");
       listEl.innerHTML = state.programs.map(p => {
         const active = p.id === state.activeProgramId;
+        const sub = p.isMaxTest ? "Squat • Panca • Stacco (serie illimitate)" : `${p.totalWeeks} settimane • G1:S${p.dayWeeks.G1} G2:S${p.dayWeeks.G2} G3:S${p.dayWeeks.G3} G4:S${p.dayWeeks.G4}`;
         return `
           <div class="program-item ${active ? "active" : ""}">
             <div>
               <strong>${escapeHtml(p.name)}</strong>
-              <div class="help-text">${p.totalWeeks} settimane • G1:S${p.dayWeeks.G1} G2:S${p.dayWeeks.G2} G3:S${p.dayWeeks.G3} G4:S${p.dayWeeks.G4}</div>
+              <div class="help-text">${sub}</div>
             </div>
             <div style="display:flex;gap:6px;">
               ${active ? `<span class="badge badge-lift">Attiva</span>` : `<button class="btn btn-sm btn-primary" onclick="activateProgram('${p.id}')">Usa</button>`}
-              ${state.programs.length > 1 ? `<button class="btn btn-sm btn-danger" onclick="deleteProgram('${p.id}')">✕</button>` : ""}
+              ${(!p.isMaxTest && state.programs.length > 1) ? `<button class="btn btn-sm btn-danger" onclick="deleteProgram('${p.id}')">✕</button>` : ""}
             </div>
           </div>`;
       }).join("");
@@ -1562,34 +1508,26 @@ Finc1"+Salita 5"
 
     function activateProgram(id) {
       state.activeProgramId = id;
-      saveState();
-      renderPrograms();
+      state.activeDay = "G1";
+      saveState(); renderPrograms();
       showToast("Scheda attivata");
+      switchView("workout");
     }
 
     function deleteProgram(id) {
       if (!confirm("Eliminare questa scheda?")) return;
       state.programs = state.programs.filter(p => p.id !== id);
-      if (state.activeProgramId === id && state.programs.length) {
-        state.activeProgramId = state.programs[0].id;
-      }
-      saveState();
-      renderPrograms();
+      if (state.activeProgramId === id && state.programs.length) state.activeProgramId = state.programs[0].id;
+      saveState(); renderPrograms();
     }
 
     function importProgramFromText() {
       const name = document.getElementById("programNameInput").value.trim() || ("Scheda " + (state.programs.length + 1));
       const text = document.getElementById("programTextInput").value.trim();
-      if (!text) {
-        showToast("Incolla il testo o carica un PDF prima di importare");
-        return;
-      }
+      if (!text) { showToast("Incolla il testo o carica un PDF prima di importare"); return; }
       const parsed = parseProgramText(name, text);
       const totalEx = ["G1", "G2", "G3", "G4"].reduce((acc, d) => acc + parsed.days[d].length, 0);
-      if (totalEx === 0) {
-        showToast("Non ho trovato giorni G1–G4 nel testo. Controlla il formato.");
-        return;
-      }
+      if (totalEx === 0) { showToast("Non ho trovato giorni G1–G4 nel testo. Controlla il formato."); return; }
       state.programs.unshift(parsed);
       state.activeProgramId = parsed.id;
       state.activeDay = "G1";
@@ -1601,31 +1539,35 @@ Finc1"+Salita 5"
       switchView("workout");
     }
 
-    async function ensurePdfJsLoaded() {
-      if (window.pdfjsLib) return true;
+    function loadScript(src) {
       return new Promise((resolve, reject) => {
         const s = document.createElement("script");
-        s.src = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
-        s.onload = () => {
-          window.pdfjsLib.GlobalWorkerOptions.workerSrc =
-            "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-          resolve(true);
-        };
-        s.onerror = () => reject(new Error("Impossibile caricare il lettore PDF online."));
+        s.src = src; s.onload = resolve; s.onerror = reject;
         document.head.appendChild(s);
       });
+    }
+
+    async function ensurePdfJsLoaded() {
+      if (window.pdfjsLib) return true;
+      await loadScript("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js");
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+      return true;
+    }
+
+    async function ensureTesseractLoaded() {
+      if (window.Tesseract) return true;
+      await loadScript("https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js");
+      return true;
     }
 
     async function handlePdfUpload(event) {
       const file = event.target.files[0];
       if (!file) return;
       const statusEl = document.getElementById("pdfStatus");
-      statusEl.textContent = "Lettura PDF in corso...";
+      statusEl.textContent = "Apertura PDF in corso...";
 
       const nameInput = document.getElementById("programNameInput");
-      if (!nameInput.value.trim()) {
-        nameInput.value = file.name.replace(/\.pdf$/i, "");
-      }
+      if (!nameInput.value.trim()) nameInput.value = file.name.replace(/\.pdf$/i, "");
 
       try {
         await ensurePdfJsLoaded();
@@ -1637,19 +1579,13 @@ Finc1"+Salita 5"
           const page = await pdf.getPage(pageNum);
           const content = await page.getTextContent();
           const rows = [];
-
           for (const item of content.items) {
             if (!item.str || !item.str.trim()) continue;
             const y = Math.round(item.transform[5]);
-            const x = item.transform[4];
             let row = rows.find(r => Math.abs(r.y - y) <= 4);
-            if (!row) {
-              row = { y, items: [] };
-              rows.push(row);
-            }
-            row.items.push({ x, str: item.str });
+            if (!row) { row = { y, items: [] }; rows.push(row); }
+            row.items.push({ x: item.transform[4], str: item.str });
           }
-
           rows.sort((a, b) => b.y - a.y);
           for (const row of rows) {
             row.items.sort((a, b) => a.x - b.x);
@@ -1657,18 +1593,42 @@ Finc1"+Salita 5"
           }
         }
 
-        if (!fullText.trim()) {
-          statusEl.textContent = "Questo PDF sembra un'immagine scansionata senza testo selezionabile: incolla il testo manualmente qui sotto.";
-          return;
+        // Se il testo è vuoto o pochissimo -> OCR automatico sulle pagine del PDF!
+        if (fullText.trim().length < 30) {
+          statusEl.textContent = "PDF scansionato rilevato: avvio lettura OCR (può richiedere 15–30 secondi)...";
+          await ensureTesseractLoaded();
+          let ocrText = "";
+          const canvas = document.createElement("canvas");
+          const ctx = canvas.getContext("2d");
+
+          for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+            statusEl.textContent = `Scansione OCR pagina ${pageNum} di ${pdf.numPages}...`;
+            const page = await pdf.getPage(pageNum);
+            const viewport = page.getViewport({ scale: 2.0 });
+            canvas.width = viewport.width;
+            canvas.height = viewport.height;
+            await page.render({ canvasContext: ctx, viewport }).promise;
+
+            const { data: { text } } = await window.Tesseract.recognize(canvas, "ita+eng", {
+              logger: m => {
+                if (m.status === "recognizing text") {
+                  statusEl.textContent = `OCR pagina ${pageNum}/${pdf.numPages}: ${Math.round(m.progress * 100)}%`;
+                }
+              }
+            });
+            ocrText += text + "\n";
+          }
+          fullText = ocrText;
         }
 
         document.getElementById("programTextInput").value = fullText.trim();
-        statusEl.textContent = `PDF letto (${pdf.numPages} pagine). Controlla il testo qui sotto e premi "Importa e attiva scheda".`;
+        statusEl.textContent = `PDF letto con successo (${pdf.numPages} pagine). Controlla il testo e premi "Importa e attiva scheda".`;
       } catch (err) {
-        statusEl.textContent = "Errore lettura PDF: verifica la connessione oppure incolla il testo della scheda qui sotto.";
+        statusEl.textContent = "Errore lettura PDF: verifica la connessione internet e riprova.";
       }
     }
 
+    // --- MAXES & 1RM ESTIMATOR ---
     function renderMaxes() {
       document.getElementById("maxSquat").value = state.maxes.squat || "";
       document.getElementById("maxPanca").value = state.maxes.panca || "";
@@ -1690,74 +1650,62 @@ Finc1"+Salita 5"
       showToast("Massimali aggiornati! Tutti i carichi in % sono stati ricalcolati.");
     }
 
+    function stepEst(field, delta) {
+      const id = field === "weight" ? "estWeight" : "estReps";
+      const el = document.getElementById(id);
+      const val = parseFloat(el.value) || 0;
+      el.value = Math.max(field === "reps" ? 1 : 0, Math.round((val + delta) * 10) / 10);
+      update1RMEstimator();
+    }
+
+    function update1RMEstimator() {
+      const w = parseFloat(document.getElementById("estWeight").value) || 0;
+      const r = Math.max(1, parseInt(document.getElementById("estReps").value, 10) || 1);
+      const oneRM = r === 1 ? w : Math.round(w * (1 + r / 33.3));
+      const fiveRM = Math.round(oneRM / (1 + 5 / 33.3));
+      document.getElementById("est1RM").textContent = `${oneRM} kg`;
+      document.getElementById("est5RM").textContent = `${fiveRM} kg`;
+    }
+
+    // --- STORICO (SOLO MASSIMALI PROVATI) ---
     function renderHistory() {
       const list = document.getElementById("historyList");
-      if (!state.history.length) {
-        list.innerHTML = `<p class="help-text">Nessun allenamento ancora salvato. Completa un giorno dalla schermata Allenamento per vederlo qui.</p>`;
+      if (!state.maxHistory.length) {
+        list.innerHTML = `<p class="help-text">Nessun massimale provato ancora salvato. Usa la scheda <strong>Test Massimali</strong> per registrarli.</p>`;
         return;
       }
-      list.innerHTML = state.history.map(h => `
-        <details class="history-item">
-          <summary>
-            <span>${escapeHtml(h.day)} • Sett. ${h.week} — ${escapeHtml(h.programName)}</span>
-            <small style="color:var(--muted);font-weight:500;">${escapeHtml(h.date)}</small>
-          </summary>
-          <div class="history-detail">
-            ${h.exercises.map(ex => {
-              const setsStr = ex.sets.map(s => `${s.kg || "-"}kg×${s.reps || "-"}${s.done ? "✓" : ""}`).join(" | ");
-              return `<div style="margin-bottom:6px;"><strong style="color:var(--text);">${escapeHtml(ex.name)}:</strong> ${escapeHtml(setsStr)}</div>`;
-            }).join("")}
-          </div>
-        </details>
-      `).join("");
+      list.innerHTML = state.maxHistory.map(h => {
+        const tot = (h.squat || 0) + (h.panca || 0) + (h.stacco || 0);
+        return `
+          <div class="history-item">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <strong style="color:var(--accent);">📅 ${escapeHtml(h.date)}</strong>
+              <span class="badge badge-lift">Totale: ${tot} kg</span>
+            </div>
+            <div class="grid-3">
+              <div class="stat-box" style="padding:8px 4px;"><small>SQUAT</small><strong style="font-size:16px;">${h.squat ? h.squat + " kg" : "-"}</strong></div>
+              <div class="stat-box" style="padding:8px 4px;"><small>PANCA</small><strong style="font-size:16px;">${h.panca ? h.panca + " kg" : "-"}</strong></div>
+              <div class="stat-box" style="padding:8px 4px;"><small>STACCO</small><strong style="font-size:16px;">${h.stacco ? h.stacco + " kg" : "-"}</strong></div>
+            </div>
+          </div>`;
+      }).join("");
     }
 
-    function clearHistory() {
-      if (!confirm("Vuoi cancellare tutto lo storico degli allenamenti?")) return;
-      state.history = [];
-      saveState();
-      renderHistory();
-      showToast("Storico svuotato");
+    function clearMaxHistory() {
+      if (!confirm("Vuoi cancellare tutto lo storico dei massimali?")) return;
+      state.maxHistory = [];
+      saveState(); renderHistory();
+      showToast("Storico massimali svuotato");
     }
 
-    function exportBackup() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "mrpl-backup.json";
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function importBackup(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(reader.result);
-          if (!parsed.maxes || !parsed.programs) throw new Error();
-          state = parsed;
-          saveState();
-          renderMaxes();
-          showToast("Backup ripristinato con successo!");
-        } catch (e) {
-          showToast("File backup non valido");
-        }
-      };
-      reader.readAsText(file);
-    }
-
+    // --- REST TIMER ---
     function unlockAudio() {
       try {
         if (!audioCtx) {
           const AC = window.AudioContext || window.webkitAudioContext;
           if (AC) audioCtx = new AC();
         }
-        if (audioCtx && audioCtx.state === "suspended") {
-          audioCtx.resume();
-        }
+        if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
       } catch (e) {}
     }
 
@@ -1773,22 +1721,17 @@ Finc1"+Salita 5"
           gain.gain.setValueAtTime(0.001, audioCtx.currentTime + delay);
           gain.gain.exponentialRampToValueAtTime(0.5, audioCtx.currentTime + delay + 0.02);
           gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + 0.22);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
+          osc.connect(gain); gain.connect(audioCtx.destination);
           osc.start(audioCtx.currentTime + delay);
           osc.stop(audioCtx.currentTime + delay + 0.24);
         });
       } catch (e) {}
-      if (navigator.vibrate) {
-        navigator.vibrate([300, 150, 300, 150, 500]);
-      }
+      if (navigator.vibrate) navigator.vibrate([300, 150, 300, 150, 500]);
     }
 
     function formatTime(sec) {
       const s = Math.max(0, Math.ceil(sec));
-      const m = Math.floor(s / 60);
-      const r = s % 60;
-      return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+      return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
     }
 
     function updateTimerUI(finished = false) {
@@ -1797,87 +1740,43 @@ Finc1"+Salita 5"
       const pill = document.getElementById("timerPill");
       const pillText = document.getElementById("timerPillText");
       const pauseBtn = document.getElementById("timerPauseBtn");
-
       pill.classList.remove("running", "done");
-      if (finished) {
-        pill.classList.add("done");
-        pillText.textContent = "FINE!";
-        pauseBtn.textContent = "Riavvia";
-      } else if (timerRunning) {
-        pill.classList.add("running");
-        pillText.textContent = display;
-        pauseBtn.textContent = "Pausa";
-      } else {
-        pillText.textContent = timerRemainingSec > 0 ? display : "Riposo";
-        pauseBtn.textContent = "Avvia";
-      }
+      if (finished) { pill.classList.add("done"); pillText.textContent = "FINE!"; pauseBtn.textContent = "Riavvia"; }
+      else if (timerRunning) { pill.classList.add("running"); pillText.textContent = display; pauseBtn.textContent = "Pausa"; }
+      else { pillText.textContent = timerRemainingSec > 0 ? display : "Riposo"; pauseBtn.textContent = "Avvia"; }
     }
 
-    function toggleTimerDrawer() {
-      unlockAudio();
-      document.getElementById("timerDrawer").classList.toggle("open");
-    }
-
+    function toggleTimerDrawer() { unlockAudio(); document.getElementById("timerDrawer").classList.toggle("open"); }
     function startTimer(seconds) {
-      unlockAudio();
-      clearInterval(timerInterval);
-      timerRemainingSec = seconds;
-      timerEndTime = Date.now() + seconds * 1000;
-      timerRunning = true;
+      unlockAudio(); clearInterval(timerInterval);
+      timerRemainingSec = seconds; timerEndTime = Date.now() + seconds * 1000; timerRunning = true;
       updateTimerUI(false);
-
       timerInterval = setInterval(() => {
         const diff = (timerEndTime - Date.now()) / 1000;
         if (diff <= 0) {
-          clearInterval(timerInterval);
-          timerRemainingSec = 0;
-          timerRunning = false;
-          updateTimerUI(true);
-          playFinishBeep();
-          showToast("⏱ Recupero terminato! Tocca a te!");
-        } else {
-          timerRemainingSec = diff;
-          updateTimerUI(false);
-        }
+          clearInterval(timerInterval); timerRemainingSec = 0; timerRunning = false;
+          updateTimerUI(true); playFinishBeep(); showToast("⏱ Recupero terminato!");
+        } else { timerRemainingSec = diff; updateTimerUI(false); }
       }, 250);
     }
-
     function togglePauseTimer() {
       unlockAudio();
-      if (timerRunning) {
-        clearInterval(timerInterval);
-        timerRunning = false;
-        updateTimerUI(false);
-      } else {
-        startTimer(timerRemainingSec > 1 ? timerRemainingSec : (state.timerDefaultSec || 180));
-      }
+      if (timerRunning) { clearInterval(timerInterval); timerRunning = false; updateTimerUI(false); }
+      else startTimer(timerRemainingSec > 1 ? timerRemainingSec : (state.timerDefaultSec || 180));
     }
-
     function adjustTimer(delta) {
       const next = Math.max(5, Math.ceil(timerRemainingSec) + delta);
-      if (timerRunning) {
-        startTimer(next);
-      } else {
-        timerRemainingSec = next;
-        updateTimerUI(false);
-      }
+      if (timerRunning) startTimer(next); else { timerRemainingSec = next; updateTimerUI(false); }
     }
-
     function stopTimer() {
-      clearInterval(timerInterval);
-      timerRunning = false;
-      timerRemainingSec = state.timerDefaultSec || 180;
-      updateTimerUI(false);
+      clearInterval(timerInterval); timerRunning = false;
+      timerRemainingSec = state.timerDefaultSec || 180; updateTimerUI(false);
     }
-
     function saveTimerPrefs() {
       state.timerAutoStart = document.getElementById("autoStartTimerToggle").checked;
       state.timerDefaultSec = Math.max(10, parseInt(document.getElementById("defaultRestInput").value, 10) || 180);
       saveState();
-      if (!timerRunning) {
-        timerRemainingSec = state.timerDefaultSec;
-        updateTimerUI(false);
-      }
+      if (!timerRunning) { timerRemainingSec = state.timerDefaultSec; updateTimerUI(false); }
     }
 
     // --- INIT ---
@@ -1887,6 +1786,7 @@ Finc1"+Salita 5"
     document.getElementById("defaultRestInput").value = state.timerDefaultSec || 180;
     timerRemainingSec = state.timerDefaultSec || 180;
     updateTimerUI(false);
+    update1RMEstimator();
     renderWorkout();
   </script>
 </body>
