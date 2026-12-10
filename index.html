@@ -454,7 +454,7 @@
       <div id="exercisesContainer"></div>
 
       <button class="btn btn-green btn-full" id="finishDayBtn" onclick="finishWorkoutDay()">
-        ✓ Completa Giorno e passa alla Settimana successiva
+        ✓ Completa Giorno e passa al successivo
       </button>
     </section>
 
@@ -1148,10 +1148,10 @@ Finc1"+Salita 5"
       const finishBtn = document.getElementById("finishDayBtn");
       if (prog.isMaxTest) {
         finishBtn.textContent = "🏆 Salva Massimali Provati nello Storico";
-      } else if (curWeek < prog.totalWeeks) {
-        finishBtn.textContent = `✓ Completa ${day} e passa a Settimana ${curWeek + 1}`;
       } else {
-        finishBtn.textContent = `✓ Completa ${day} (Ultima settimana del blocco)`;
+        const dayOrder = ["G1", "G2", "G3", "G4"];
+        const nextDay = dayOrder[(dayOrder.indexOf(day) + 1) % dayOrder.length];
+        finishBtn.textContent = `✓ Completa ${day} e passa a ${nextDay}`;
       }
 
       const exercises = prog.days[day] || [];
@@ -1178,7 +1178,6 @@ Finc1"+Salita 5"
 
         if (!draft[ex.id]) draft[ex.id] = {};
 
-        // Trova peso e reps di riferimento per riscaldamento e dischi
         let refWeight = 0, refReps = 5;
         generatedSets.forEach((s, idx) => {
           const saved = draft[ex.id][idx] || {};
@@ -1356,10 +1355,14 @@ Finc1"+Salita 5"
 
       if (week < prog.totalWeeks) {
         prog.dayWeeks[day] = week + 1;
-        showToast(`${day} completato! Caricata Settimana ${week + 1}`);
-      } else {
-        showToast(`${day} (Settimana ${week}) completato!`);
       }
+
+      const dayOrder = ["G1", "G2", "G3", "G4"];
+      const nextDay = dayOrder[(dayOrder.indexOf(day) + 1) % dayOrder.length];
+      state.activeDay = nextDay;
+      const nextWeek = prog.dayWeeks[nextDay] || 1;
+
+      showToast(`${day} completato! Prossimo: ${nextDay} (Sett. ${nextWeek})`);
       saveState();
       renderWorkout();
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1464,7 +1467,6 @@ Finc1"+Salita 5"
         { label: "Attivazione 88%", kg: roundToStep(target * 0.88), reps: reps <= 3 ? 1 : 2 }
       ];
 
-      // Rimuovi duplicati o pesi >= target
       const unique = [];
       const seen = new Set();
       for (const s of steps) {
@@ -1593,7 +1595,6 @@ Finc1"+Salita 5"
           }
         }
 
-        // Se il testo è vuoto o pochissimo -> OCR automatico sulle pagine del PDF!
         if (fullText.trim().length < 30) {
           statusEl.textContent = "PDF scansionato rilevato: avvio lettura OCR (può richiedere 15–30 secondi)...";
           await ensureTesseractLoaded();
