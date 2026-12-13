@@ -36,6 +36,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       padding-bottom: calc(84px + env(safe-area-inset-bottom));
       min-height: 100vh;
+      overflow-x: hidden;
     }
 
     body.locked { overflow: hidden; }
@@ -165,8 +166,14 @@
     .ex-card {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 14px; margin-bottom: 12px;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+      touch-action: pan-y;
+      position: relative;
     }
     .ex-card.main-lift { border-left: 4px solid var(--accent); }
+    .ex-card.swipe-left-hint { border-color: var(--red) !important; }
+    .ex-card.swipe-right-hint { border-color: var(--blue) !important; }
+
     .ex-header { margin-bottom: 10px; }
     .ex-top-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .ex-name { font-size: 16px; font-weight: 800; margin: 0 0 4px; }
@@ -194,6 +201,17 @@
       font-weight: 700; padding: 2px 4px; width: 100%;
     }
     .rack-row input:focus { outline: none; }
+    .rest-ex-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 9px; padding: 5px 10px;
+    }
+    .rest-ex-row span { font-size: 12px; font-weight: 700; color: var(--muted); }
+    .rest-ex-controls { display: flex; align-items: center; gap: 6px; }
+    .rest-ex-input {
+      width: 64px !important; background: var(--surface-2) !important; border: 1px solid var(--border) !important;
+      color: var(--accent) !important; border-radius: 7px !important; padding: 4px !important;
+      font-size: 13px !important; font-weight: 800; text-align: center;
+    }
     .note-input {
       width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text);
       border-radius: 9px; padding: 8px 10px; font-size: 13px; font-family: inherit;
@@ -205,9 +223,11 @@
       display: grid; grid-template-columns: 24px 1.15fr 0.95fr 0.75fr 38px;
       gap: 6px; align-items: center; background: var(--surface-2);
       padding: 8px 6px; border-radius: 10px; border: 1px solid transparent;
-      transition: background 0.15s, border-color 0.15s;
+      transition: transform 0.16s ease, background 0.15s, border-color 0.15s;
+      touch-action: pan-y;
     }
     .set-row.completed { background: rgba(34, 197, 94, 0.13); border-color: rgba(34, 197, 94, 0.4); }
+    .set-row.swipe-left-hint { background: rgba(239, 68, 68, 0.25) !important; border-color: var(--red) !important; }
     .set-num { font-size: 11px; font-weight: 800; color: var(--muted); text-align: center; }
     .set-input-wrap { display: flex; flex-direction: column; min-width: 0; }
     .set-input-wrap label {
@@ -268,7 +288,7 @@
     .est-results strong { display: block; font-size: 26px; color: var(--accent); }
     .est-results span { font-size: 12px; color: var(--muted); }
 
-    /* MODALI (PLATE CALCULATOR & WARMUP) */
+    /* MODALI */
     .modal-backdrop {
       position: fixed; inset: 0; z-index: 200; background: rgba(0, 0, 0, 0.72);
       display: none; align-items: flex-end; justify-content: center;
@@ -323,9 +343,7 @@
       background: var(--surface-2); color: var(--muted); font-size: 13px; font-weight: 800;
       cursor: pointer; display: flex; align-items: center; justify-content: center;
     }
-    .plate-circle.active {
-      background: var(--blue); border-color: #60a5fa; color: #fff;
-    }
+    .plate-circle.active { background: var(--blue); border-color: #60a5fa; color: #fff; }
 
     .warmup-row {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -449,6 +467,7 @@
       <div class="legend-box">
         <span class="badge badge-tech">DS = Discesa e Salita</span>
         <span class="badge badge-tech">FINC = Fermo a incastro</span>
+        <span class="badge">← Swipe elimina • → Swipe sostituisci</span>
       </div>
 
       <div id="exercisesContainer"></div>
@@ -650,6 +669,27 @@
     </div>
   </div>
 
+  <!-- MODALE SOSTITUISCI ESERCIZIO -->
+  <div class="modal-backdrop" id="replaceModal" onclick="if(event.target===this) closeModal('replaceModal')">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <h3>🔄 Sostituisci Esercizio</h3>
+        <button class="btn btn-sm" onclick="closeModal('replaceModal')">✕</button>
+      </div>
+      <input type="hidden" id="replaceExId" />
+      <div class="field">
+        <label for="replaceExName">Nuovo nome esercizio</label>
+        <input type="text" id="replaceExName" placeholder="Es. Pulley basso" />
+      </div>
+      <div class="field">
+        <label for="replaceExPresc">Serie e ripetizioni (opzionale)</label>
+        <input type="text" id="replaceExPresc" placeholder="Es. 4x10 oppure 3x8x70%" />
+      </div>
+      <button class="btn btn-primary btn-full" onclick="confirmReplaceExercise()">Salva sostituzione</button>
+    </div>
+  </div>
+
   <nav class="bottom-nav">
     <button class="nav-btn active" data-view="workout" onclick="switchView('workout')">
       <span class="ico">🏋️</span>Allenamento
@@ -807,6 +847,7 @@ Finc1"+Salita 5"
     let timerEndTime = null;
     let timerRemainingSec = 180;
     let timerRunning = false;
+    let lastVibSec = null;
 
     function showToast(msg) {
       const el = document.getElementById("toast");
@@ -1073,6 +1114,7 @@ Finc1"+Salita 5"
           state = JSON.parse(raw);
           if (!state.rackHeights) state.rackHeights = { squat: "", panca: "" };
           if (!state.exerciseNotes) state.exerciseNotes = {};
+          if (!state.exerciseRests) state.exerciseRests = {};
           if (!state.extraSets) state.extraSets = {};
           if (!state.maxHistory) state.maxHistory = [];
           if (!state.platePrefs) state.platePrefs = { bar: 20, available: [25, 20, 15, 10, 5, 2.5, 1.25, 0.5] };
@@ -1096,6 +1138,7 @@ Finc1"+Salita 5"
         extraSets: {},
         rackHeights: { squat: "", panca: "" },
         exerciseNotes: {},
+        exerciseRests: {},
         maxHistory: [],
         platePrefs: { bar: 20, available: [25, 20, 15, 10, 5, 2.5, 1.25, 0.5] },
         timerDefaultSec: 180,
@@ -1116,6 +1159,17 @@ Finc1"+Salita 5"
       if (viewName === "programs") renderPrograms();
       if (viewName === "maxes") { renderMaxes(); update1RMEstimator(); }
       if (viewName === "history") renderHistory();
+    }
+
+    function getExerciseRest(exId) {
+      const val = parseInt(state.exerciseRests[exId], 10);
+      return val > 0 ? val : (state.timerDefaultSec || 180);
+    }
+
+    function updateExerciseRest(exId, val) {
+      const sec = Math.max(10, parseInt(val, 10) || (state.timerDefaultSec || 180));
+      state.exerciseRests[exId] = sec;
+      saveState();
     }
 
     function renderWorkout() {
@@ -1181,6 +1235,7 @@ Finc1"+Salita 5"
         let refWeight = 0, refReps = 5;
         generatedSets.forEach((s, idx) => {
           const saved = draft[ex.id][idx] || {};
+          if (saved.deleted) return;
           const w = parseFloat(saved.kg !== undefined ? saved.kg : s.kg) || 0;
           const r = parseInt(saved.reps !== undefined ? saved.reps : s.reps, 10) || 0;
           if (w > refWeight) { refWeight = w; if (r) refReps = r; }
@@ -1189,16 +1244,21 @@ Finc1"+Salita 5"
         const showRack = ex.lift === "squat" || ex.lift === "panca";
         const rackVal = showRack ? (state.rackHeights[ex.lift] || "") : "";
         const noteVal = state.exerciseNotes[ex.id] || "";
+        const exRest = getExerciseRest(ex.id);
 
+        let visibleNum = 0;
         const setsHtml = generatedSets.map((s, sIdx) => {
           const saved = draft[ex.id][sIdx] || {};
+          if (saved.deleted) return "";
+          visibleNum++;
           const kgVal = saved.kg !== undefined ? saved.kg : s.kg;
           const repsVal = saved.reps !== undefined ? saved.reps : s.reps;
           const rpeVal = saved.rpe !== undefined ? saved.rpe : (s.rpe || "");
           const done = !!saved.done;
           return `
-            <div class="set-row ${done ? "completed" : ""}" id="row_${exIdx}_${sIdx}">
-              <div class="set-num">#${sIdx + 1}</div>
+            <div class="set-row ${done ? "completed" : ""}" id="row_${exIdx}_${sIdx}"
+              data-ex-id="${escapeAttr(ex.id)}" data-set-idx="${sIdx}">
+              <div class="set-num">#${visibleNum}</div>
               <div class="set-input-wrap">
                 <label>KG (${s.hint})</label>
                 <input class="set-input" type="text" inputmode="decimal" value="${escapeHtml(kgVal)}"
@@ -1221,7 +1281,7 @@ Finc1"+Salita 5"
         }).join("");
 
         return `
-          <div class="ex-card ${ex.lift ? "main-lift" : ""}">
+          <div class="ex-card ${ex.lift ? "main-lift" : ""}" data-ex-id="${escapeAttr(ex.id)}">
             <div class="ex-header">
               <div class="ex-top-row">
                 <div class="ex-name">${escapeHtml(ex.name)}</div>
@@ -1238,6 +1298,14 @@ Finc1"+Salita 5"
             </div>
 
             <div class="ex-meta-inputs">
+              <div class="rest-ex-row">
+                <span>⏱ Recupero esercizio (sec)</span>
+                <div class="rest-ex-controls">
+                  <input type="number" class="rest-ex-input" inputmode="numeric" value="${exRest}"
+                    onchange="updateExerciseRest('${ex.id}', this.value)" />
+                  <button class="btn btn-sm" onclick="startTimer(getExerciseRest('${ex.id}'))">▶</button>
+                </div>
+              </div>
               ${showRack ? `
                 <div class="rack-row">
                   <span>Altezza Rack:</span>
@@ -1253,6 +1321,156 @@ Finc1"+Salita 5"
             <button class="btn add-set-btn" onclick="addExtraSet('${ex.id}')">+ Aggiungi serie</button>
           </div>`;
       }).join("");
+
+      attachSwipeGestures();
+    }
+
+    // --- GESTURE SWIPE (SERIE & ESERCIZI) ---
+    function attachSwipeGestures() {
+      // 1. Swipe sinistra sulle righe delle serie -> elimina serie
+      document.querySelectorAll(".set-row").forEach(row => {
+        let startX = 0, startY = 0, dx = 0, swiping = false;
+        row.addEventListener("touchstart", e => {
+          e.stopPropagation();
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+          dx = 0; swiping = false;
+          row.style.transition = "none";
+        }, { passive: true });
+
+        row.addEventListener("touchmove", e => {
+          e.stopPropagation();
+          const curX = e.touches[0].clientX;
+          const curY = e.touches[0].clientY;
+          const diffX = curX - startX;
+          const diffY = curY - startY;
+          if (!swiping && Math.abs(diffX) > 15 && Math.abs(diffX) > Math.abs(diffY) * 1.3) {
+            swiping = true;
+          }
+          if (swiping && diffX < 0) {
+            dx = Math.max(-130, diffX);
+            row.style.transform = `translateX(${dx}px)`;
+            row.classList.toggle("swipe-left-hint", dx < -70);
+          }
+        }, { passive: true });
+
+        row.addEventListener("touchend", e => {
+          e.stopPropagation();
+          row.style.transition = "";
+          row.classList.remove("swipe-left-hint");
+          if (swiping && dx < -80) {
+            const exId = row.dataset.exId;
+            const setIdx = parseInt(row.dataset.setIdx, 10);
+            deleteSetRow(exId, setIdx);
+          } else {
+            row.style.transform = "";
+          }
+        });
+      });
+
+      // 2. Swipe sinistra (elimina) e destra (sostituisci) sulle card degli esercizi
+      document.querySelectorAll(".ex-card").forEach(card => {
+        let startX = 0, startY = 0, dx = 0, swiping = false;
+        card.addEventListener("touchstart", e => {
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+          dx = 0; swiping = false;
+          card.style.transition = "none";
+        }, { passive: true });
+
+        card.addEventListener("touchmove", e => {
+          const curX = e.touches[0].clientX;
+          const curY = e.touches[0].clientY;
+          const diffX = curX - startX;
+          const diffY = curY - startY;
+          if (!swiping && Math.abs(diffX) > 20 && Math.abs(diffX) > Math.abs(diffY) * 1.4) {
+            swiping = true;
+          }
+          if (swiping) {
+            dx = Math.max(-130, Math.min(130, diffX));
+            card.style.transform = `translateX(${dx}px)`;
+            card.classList.toggle("swipe-left-hint", dx < -75);
+            card.classList.toggle("swipe-right-hint", dx > 75);
+          }
+        }, { passive: true });
+
+        card.addEventListener("touchend", () => {
+          card.style.transition = "";
+          card.classList.remove("swipe-left-hint", "swipe-right-hint");
+          card.style.transform = "";
+          if (!swiping) return;
+          const exId = card.dataset.exId;
+          if (dx < -90) {
+            deleteExercise(exId);
+          } else if (dx > 90) {
+            openReplaceModal(exId);
+          }
+        });
+      });
+    }
+
+    function deleteSetRow(exId, setIdx) {
+      const prog = getActiveProgram();
+      const key = getDraftKey(prog.id, state.activeDay, prog.dayWeeks[state.activeDay] || 1);
+      if (!state.sessionDrafts[key]) state.sessionDrafts[key] = {};
+      if (!state.sessionDrafts[key][exId]) state.sessionDrafts[key][exId] = {};
+      if (!state.sessionDrafts[key][exId][setIdx]) state.sessionDrafts[key][exId][setIdx] = {};
+      state.sessionDrafts[key][exId][setIdx].deleted = true;
+      saveState();
+      renderWorkout();
+      showToast("Serie eliminata");
+    }
+
+    function deleteExercise(exId) {
+      const prog = getActiveProgram();
+      const list = prog.days[state.activeDay] || [];
+      const ex = list.find(e => e.id === exId);
+      if (!ex) return;
+      if (!confirm(`Eliminare "${ex.name}" da ${state.activeDay}?`)) return;
+      prog.days[state.activeDay] = list.filter(e => e.id !== exId);
+      saveState();
+      renderWorkout();
+      showToast(`"${ex.name}" eliminato`);
+    }
+
+    function openReplaceModal(exId) {
+      const prog = getActiveProgram();
+      const ex = (prog.days[state.activeDay] || []).find(e => e.id === exId);
+      if (!ex) return;
+      const curWeek = prog.dayWeeks[state.activeDay] || 1;
+      const weekPresc = ex.weeks[curWeek - 1] || ex.weeks[ex.weeks.length - 1] || ex.prescription;
+      document.getElementById("replaceExId").value = exId;
+      document.getElementById("replaceExName").value = ex.name;
+      document.getElementById("replaceExPresc").value = weekPresc;
+      document.getElementById("replaceModal").classList.add("open");
+    }
+
+    function confirmReplaceExercise() {
+      const exId = document.getElementById("replaceExId").value;
+      const newName = document.getElementById("replaceExName").value.trim();
+      const newPresc = document.getElementById("replaceExPresc").value.trim();
+      if (!newName) { showToast("Inserisci il nome del nuovo esercizio"); return; }
+
+      const prog = getActiveProgram();
+      const ex = (prog.days[state.activeDay] || []).find(e => e.id === exId);
+      if (!ex) return;
+
+      const curWeek = prog.dayWeeks[state.activeDay] || 1;
+      ex.name = newName;
+      ex.raw = newName + (newPresc ? " " + newPresc : "");
+      ex.lift = detectLift(ex.raw);
+      if (newPresc) {
+        ex.prescription = newPresc;
+        ex.weeks[curWeek - 1] = newPresc;
+      }
+
+      const key = getDraftKey(prog.id, state.activeDay, curWeek);
+      if (state.sessionDrafts[key]) delete state.sessionDrafts[key][exId];
+
+      saveState();
+      closeModal("replaceModal");
+      renderWorkout();
+      showToast(`Esercizio sostituito con "${newName}"`);
     }
 
     function escapeHtml(str) {
@@ -1307,7 +1525,9 @@ Finc1"+Salita 5"
         row.classList.toggle("completed", entry.done);
         row.querySelector(".check-btn").textContent = entry.done ? "✓" : "○";
       }
-      if (entry.done && state.timerAutoStart) startTimer(state.timerDefaultSec || 180);
+      if (entry.done && state.timerAutoStart) {
+        startTimer(getExerciseRest(exId));
+      }
     }
 
     function finishWorkoutDay() {
@@ -1323,6 +1543,7 @@ Finc1"+Salita 5"
         for (const ex of prog.days.G1) {
           const exDraft = draft[ex.id] || {};
           Object.values(exDraft).forEach(s => {
+            if (s.deleted) return;
             const w = parseFloat(s.kg) || 0;
             if (s.done && w > tested[ex.lift]) tested[ex.lift] = w;
           });
@@ -1699,7 +1920,7 @@ Finc1"+Salita 5"
       showToast("Storico massimali svuotato");
     }
 
-    // --- REST TIMER ---
+    // --- REST TIMER CON VIBRAZIONE 1/SEC NEGLI ULTIMI 5 SEC ---
     function unlockAudio() {
       try {
         if (!audioCtx) {
@@ -1748,18 +1969,38 @@ Finc1"+Salita 5"
     }
 
     function toggleTimerDrawer() { unlockAudio(); document.getElementById("timerDrawer").classList.toggle("open"); }
+
     function startTimer(seconds) {
-      unlockAudio(); clearInterval(timerInterval);
-      timerRemainingSec = seconds; timerEndTime = Date.now() + seconds * 1000; timerRunning = true;
+      unlockAudio();
+      clearInterval(timerInterval);
+      timerRemainingSec = seconds;
+      timerEndTime = Date.now() + seconds * 1000;
+      timerRunning = true;
+      lastVibSec = null;
       updateTimerUI(false);
+
       timerInterval = setInterval(() => {
         const diff = (timerEndTime - Date.now()) / 1000;
         if (diff <= 0) {
-          clearInterval(timerInterval); timerRemainingSec = 0; timerRunning = false;
-          updateTimerUI(true); playFinishBeep(); showToast("⏱ Recupero terminato!");
-        } else { timerRemainingSec = diff; updateTimerUI(false); }
-      }, 250);
+          clearInterval(timerInterval);
+          timerRemainingSec = 0;
+          timerRunning = false;
+          lastVibSec = null;
+          updateTimerUI(true);
+          playFinishBeep();
+          showToast("⏱ Recupero terminato!");
+        } else {
+          timerRemainingSec = diff;
+          const secLeft = Math.ceil(diff);
+          if (secLeft <= 5 && secLeft >= 1 && secLeft !== lastVibSec) {
+            lastVibSec = secLeft;
+            if (navigator.vibrate) navigator.vibrate(140);
+          }
+          updateTimerUI(false);
+        }
+      }, 200);
     }
+
     function togglePauseTimer() {
       unlockAudio();
       if (timerRunning) { clearInterval(timerInterval); timerRunning = false; updateTimerUI(false); }
@@ -1770,7 +2011,7 @@ Finc1"+Salita 5"
       if (timerRunning) startTimer(next); else { timerRemainingSec = next; updateTimerUI(false); }
     }
     function stopTimer() {
-      clearInterval(timerInterval); timerRunning = false;
+      clearInterval(timerInterval); timerRunning = false; lastVibSec = null;
       timerRemainingSec = state.timerDefaultSec || 180; updateTimerUI(false);
     }
     function saveTimerPrefs() {
